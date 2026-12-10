@@ -1,0 +1,58 @@
+# Yol Haritası / Roadmap
+
+Her akış aynı paketle çıkar: `workflow.json` + `preview.png` + TR/EN README + LinkedIn metni + 25 saniyelik video.
+Every workflow ships as the same bundle: `workflow.json` + `preview.png` + TR/EN README + LinkedIn post + 25-second video.
+
+## Şu anki durum / Current status — 2026-12
+
+| Parça / Part | Durum / Status |
+|---|---|
+| Repo yapısı, kök README (TR/EN) / Repo layout, root README | ✅ |
+| Yeni başlayan rehberleri: kurulum, Google bağlantısı / Beginner guides: install, Google credentials | ✅ |
+| `tools/render-preview.mjs`: TR/EN önizleme görseli / bilingual preview image | ✅ |
+| 01 · Akıllı Fatura Ayrıştırıcı: JSON, README TR/EN, preview | ✅ |
+| 01 · n8n'e içe aktarıp gerçek faturayla test / import into n8n and test with a real invoice | ⏳ |
+| 01 · LinkedIn paylaşımı ve video kaydı / LinkedIn post and video | ⏳ |
+| `LICENSE` dosyası / file (MIT) | ✅ |
+| GitHub.a yayın / publish to GitHub | ✅ |
+
+## Faz 1 · İlk akışlar / First workflows
+
+Sıralama: önce herkesin yaşadığı zaman kayıpları, sonra yapay zekâ ajanları.
+Order: everyday time sinks first, AI agents after.
+
+| # | Akış / Workflow | Kısaca / In short | Ana düğümler / Key nodes |
+|---|---|---|---|
+| 01 | Akıllı Fatura Ayrıştırıcı / Smart Invoice Parser | PDF fatura → tablo + arşiv + uyarı / PDF invoice → sheet + archive + alert | Gmail, Information Extractor, Drive, Sheets, Telegram |
+| 02 | Rakip Fiyat Takip Botu / Competitor Price Tracker | Ürün sayfalarını her gün tarar, fiyat düşünce haber verir / Checks product pages daily, alerts on price drops | Schedule, HTTP Request, HTML, Sheets, IF, Telegram |
+| 03 | E-posta Sınıflandırıcı / Email Triage | Gelen kutusunu etiketler, yanıt taslağı hazırlar / Labels the inbox, drafts replies | Gmail Trigger, Text Classifier, Gmail (draft) |
+| 04 | Form → CRM Lead Akışı / Form-to-CRM Leads | Formdan gelen adayı zenginleştirir, CRM'e yazar, ekibe bildirir / Enriches form leads, writes to CRM, pings the team | Webhook, HTTP Request, HubSpot/Sheets, Slack |
+| 05 | Haftalık Rapor Botu / Weekly Report Bot | Tablodaki verileri yapay zekâyla özetleyip pazartesi sabahı e-postalar / AI-summarizes sheet data and emails it Monday morning | Schedule, Sheets, Basic LLM Chain, Gmail |
+| 06 | Belgelerinle Konuşan Telegram Asistanı / Telegram Doc Assistant | Drive'daki dokümanlara soru-cevap (RAG) / Q&A over your Drive docs (RAG) | Telegram Trigger, AI Agent, Vector Store, Drive |
+| 07 | e-Fatura XML Okuyucu / e-Invoice XML Reader | 01'in yapay zekâsız kardeşi: UBL XML'i doğrudan okur / AI-free sibling of 01: reads UBL XML directly | Gmail, Extract from File (XML), Sheets |
+
+Tempo önerisi: haftada bir akış. Salı yayın, perşembe kısa video, ayın sonunda bir "ayın akışları" özeti.
+Suggested pace: one workflow a week. Publish on Tuesday, short video on Thursday, a monthly roundup at the end of the month.
+
+## Faz 2 · Kalite / Quality
+
+- [ ] `tools/check.mjs`: her `workflow.json` için geçerli JSON, `credentials` bloğu yok, `YOUR_...` dışında ID yok, bağlantılar var olan düğümlere gidiyor / for every `workflow.json`: valid JSON, no `credentials` block, no IDs other than `YOUR_...`, every connection points to an existing node
+- [ ] GitHub Actions: her push'ta `check.mjs` çalışır, `preview.png` güncel değilse uyarır / runs `check.mjs` on every push, warns when `preview.png` is stale
+- [ ] Her akışa örnek girdi (sahte fatura, örnek veri) / sample input for each workflow (fake invoice, sample data)
+- [ ] Sürüm notu: hangi n8n sürümünde test edildi / version note: which n8n version it was tested on
+
+## Faz 3 · Topluluk / Community
+
+- [ ] `CONTRIBUTING.md` (TR/EN) ve issue şablonları: "akış önerisi", "hata bildirimi" / and issue templates: "workflow idea", "bug report"
+- [ ] Olgunlaşan akışları n8n'in resmî şablon galerisine göndermek / submit mature workflows to n8n's official template gallery
+- [ ] Türkiye'ye özgü akışlar: GİB e-Fatura, e-Arşiv, TCMB döviz kuru / Turkey-specific workflows: GİB e-Invoice, e-Archive, central bank FX rates
+
+## Akış ekleme kontrol listesi / Adding a workflow checklist
+
+1. `NN-kisa-ad/` klasörünü aç; `workflow.json`'u n8n'den dışa aktar / create `NN-short-name/`, export `workflow.json` from n8n
+2. Workflow adını `NN - English Name (Türkçe Ad)` biçiminde ver; önizleme başlığı buradan TR/EN olarak bölünür / name the workflow `NN - English Name (Türkçe Ad)`; the preview header splits TR/EN from it
+3. Her düğümün **Notes** alanına Türkçe adını yaz (**Display note in flow** açık) / put the Turkish name in each node's **Notes** field (**Display note in flow** on)
+4. Not kutusunda TR ve EN bölümlerini `---` ile ayır / separate TR and EN in the sticky note with `---`
+5. `credentials` bloklarını sil, ID'leri `YOUR_...` yap / delete `credentials` blocks, turn IDs into `YOUR_...`
+6. `node tools/render-preview.mjs NN-kisa-ad`
+7. `README.md` (TR) + `README.en.md` (EN), kök README tablosuna satır ekle / add a row to the root README table

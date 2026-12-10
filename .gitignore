@@ -1,0 +1,14 @@
+# render-preview --html output
+preview.html
+
+# secrets: never commit these
+.env
+*.env
+credentials*.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+node_modules/
