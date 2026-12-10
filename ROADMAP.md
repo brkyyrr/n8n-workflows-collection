@@ -13,23 +13,26 @@ Every workflow ships as the same bundle: `workflow.json` + `preview.png` + TR/EN
 | 01 · Akıllı Fatura Ayrıştırıcı: JSON, README TR/EN, preview | ✅ |
 | 01 · n8n'e içe aktarıp gerçek faturayla test / import into n8n and test with a real invoice | ⏳ |
 | 01 · LinkedIn paylaşımı ve video kaydı / LinkedIn post and video | ⏳ |
+| 02 · Otomatik Kısa Video Fabrikası: JSON, README TR/EN, preview, Instagram rehberi / Instagram guide | ✅ |
+| 02 · n8n'de uçtan uca test (Creatomate, YouTube, Instagram) / end-to-end test in n8n | ⏳ |
 | `LICENSE` dosyası / file (MIT) | ✅ |
 | GitHub.a yayın / publish to GitHub | ✅ |
 
 ## Faz 1 · İlk akışlar / First workflows
 
-Sıralama: önce herkesin yaşadığı zaman kayıpları, sonra yapay zekâ ajanları.
-Order: everyday time sinks first, AI agents after.
+Sıralama: en çok istenenler önce. 02 (video) topluluktan gelen talep üzerine öne alındı.
+Order: most-requested first. 02 (video) was moved up after community requests.
 
 | # | Akış / Workflow | Kısaca / In short | Ana düğümler / Key nodes |
 |---|---|---|---|
 | 01 | Akıllı Fatura Ayrıştırıcı / Smart Invoice Parser | PDF fatura → tablo + arşiv + uyarı / PDF invoice → sheet + archive + alert | Gmail, Information Extractor, Drive, Sheets, Telegram |
-| 02 | Rakip Fiyat Takip Botu / Competitor Price Tracker | Ürün sayfalarını her gün tarar, fiyat düşünce haber verir / Checks product pages daily, alerts on price drops | Schedule, HTTP Request, HTML, Sheets, IF, Telegram |
-| 03 | E-posta Sınıflandırıcı / Email Triage | Gelen kutusunu etiketler, yanıt taslağı hazırlar / Labels the inbox, drafts replies | Gmail Trigger, Text Classifier, Gmail (draft) |
-| 04 | Form → CRM Lead Akışı / Form-to-CRM Leads | Formdan gelen adayı zenginleştirir, CRM'e yazar, ekibe bildirir / Enriches form leads, writes to CRM, pings the team | Webhook, HTTP Request, HubSpot/Sheets, Slack |
-| 05 | Haftalık Rapor Botu / Weekly Report Bot | Tablodaki verileri yapay zekâyla özetleyip pazartesi sabahı e-postalar / AI-summarizes sheet data and emails it Monday morning | Schedule, Sheets, Basic LLM Chain, Gmail |
-| 06 | Belgelerinle Konuşan Telegram Asistanı / Telegram Doc Assistant | Drive'daki dokümanlara soru-cevap (RAG) / Q&A over your Drive docs (RAG) | Telegram Trigger, AI Agent, Vector Store, Drive |
-| 07 | e-Fatura XML Okuyucu / e-Invoice XML Reader | 01'in yapay zekâsız kardeşi: UBL XML'i doğrudan okur / AI-free sibling of 01: reads UBL XML directly | Gmail, Extract from File (XML), Sheets |
+| 02 | Otomatik Kısa Video Fabrikası / Auto Short Video Factory | Fikirden onaylı Shorts + Reels yayınına / From idea to approved Shorts + Reels | Schedule, Sheets, LLM Chain, Pexels, Creatomate, Telegram (send & wait), YouTube, Graph API |
+| 03 | Rakip Fiyat Takip Botu / Competitor Price Tracker | Ürün sayfalarını her gün tarar, fiyat düşünce haber verir / Checks product pages daily, alerts on price drops | Schedule, HTTP Request, HTML, Sheets, IF, Telegram |
+| 04 | E-posta Sınıflandırıcı / Email Triage | Gelen kutusunu etiketler, yanıt taslağı hazırlar / Labels the inbox, drafts replies | Gmail Trigger, Text Classifier, Gmail (draft) |
+| 05 | Form → CRM Lead Akışı / Form-to-CRM Leads | Formdan gelen adayı zenginleştirir, CRM'e yazar, ekibe bildirir / Enriches form leads, writes to CRM, pings the team | Webhook, HTTP Request, HubSpot/Sheets, Slack |
+| 06 | Haftalık Rapor Botu / Weekly Report Bot | Tablodaki verileri yapay zekâyla özetleyip pazartesi sabahı e-postalar / AI-summarizes sheet data and emails it Monday morning | Schedule, Sheets, Basic LLM Chain, Gmail |
+| 07 | Belgelerinle Konuşan Telegram Asistanı / Telegram Doc Assistant | Drive'daki dokümanlara soru-cevap (RAG) / Q&A over your Drive docs (RAG) | Telegram Trigger, AI Agent, Vector Store, Drive |
+| 08 | e-Fatura XML Okuyucu / e-Invoice XML Reader | 01'in yapay zekâsız kardeşi: UBL XML'i doğrudan okur / AI-free sibling of 01: reads UBL XML directly | Gmail, Extract from File (XML), Sheets |
 
 Tempo önerisi: haftada bir akış. Salı yayın, perşembe kısa video, ayın sonunda bir "ayın akışları" özeti.
 Suggested pace: one workflow a week. Publish on Tuesday, short video on Thursday, a monthly roundup at the end of the month.
@@ -45,6 +48,7 @@ Suggested pace: one workflow a week. Publish on Tuesday, short video on Thursday
 
 - [ ] `CONTRIBUTING.md` (TR/EN) ve issue şablonları: "akış önerisi", "hata bildirimi" / and issue templates: "workflow idea", "bug report"
 - [ ] Olgunlaşan akışları n8n'in resmî şablon galerisine göndermek / submit mature workflows to n8n's official template gallery
+- [ ] 02 için ek: seslendirme (OpenAI/ElevenLabs TTS), altyazı, TikTok/LinkedIn için çoklu platform servisi / extras for 02: voice-over, captions, multi-platform service for TikTok/LinkedIn
 - [ ] Türkiye'ye özgü akışlar: GİB e-Fatura, e-Arşiv, TCMB döviz kuru / Turkey-specific workflows: GİB e-Invoice, e-Archive, central bank FX rates
 
 ## Akış ekleme kontrol listesi / Adding a workflow checklist

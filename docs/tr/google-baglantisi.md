@@ -1,4 +1,4 @@
-# Google Bağlantısı (Gmail, Drive, Sheets)
+# Google Bağlantısı (Gmail, Drive, Sheets, YouTube)
 
 🇹🇷 Türkçe · [🇬🇧 English](../en/google-credentials.md)
 
@@ -13,7 +13,7 @@ n8n'in senin Gmail'ini okuyabilmesi, Drive'a dosya koyabilmesi ve Sheets'e yazab
 Google'a "n8n adında bir uygulamam var, hesabıma erişmesine izin vermek istiyorum" diyeceğiz. Bunun için:
 
 1. Google Cloud'da ücretsiz bir **proje** açacağız.
-2. O projede Gmail, Drive ve Sheets'i **açacağız**.
+2. O projede Gmail, Drive, Sheets (gerekirse YouTube) servislerini **açacağız**.
 3. Google'a uygulamamızı **tanıtacağız** (ad, e-posta).
 4. Bir **Client ID** ve **Client Secret** alacağız. Bunlar uygulamanın kullanıcı adı ve şifresi gibidir.
 5. Bunları n8n'e yapıştırıp **Sign in with Google** diyeceğiz.
@@ -71,6 +71,19 @@ Kredi kartı gerekmez. Bu kullanım için ücret çıkmaz.
 ## 6. Drive ve Sheets için tekrarla
 
 Google Drive ve Google Sheets düğümlerinde de **Create new credential** de, sırasıyla **Google Drive OAuth2 API** ve **Google Sheets OAuth2 API** seç. **Aynı Client ID ve Client Secret'ı** yapıştır, tekrar **Sign in with Google** de. Google Cloud'da yeni bir şey oluşturman gerekmez.
+
+---
+
+## YouTube için ek adımlar
+
+Videoları YouTube'a yükleyen akışlar (örneğin [02 · Otomatik Kısa Video Fabrikası](../../02-otomatik-video-fabrikasi/README.md)) için:
+
+1. Google Cloud'da aynı projede, 2. adımdaki gibi **YouTube Data API v3**'ü bul ve **Enable** de.
+2. n8n'de YouTube düğümünde **Create new credential** → **YouTube OAuth2 API** seç.
+3. **Aynı Client ID ve Client Secret'ı** yapıştır, **Sign in with Google** de.
+4. Hesap seçerken videoların yükleneceği **YouTube kanalını** seç. Birden fazla kanalın varsa (örneğin bir marka hesabı) doğru olanı seçtiğinden emin ol.
+
+> **Videolar "private" yükleniyorsa:** Google, incelemeden (audit) geçmemiş API projelerinden yüklenen videoları otomatik olarak gizli yapar. Videoyu YouTube Studio'dan herkese açık yapabilirsin. Kalıcı çözüm için Google'ın [YouTube API denetim formunu](https://support.google.com/youtube/contact/yt_api_form) doldurabilirsin; ücretsizdir ama sonuçlanması zaman alabilir.
 
 ---
 

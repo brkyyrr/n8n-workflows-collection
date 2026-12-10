@@ -12,6 +12,7 @@
 |---|---|---|
 | **1. n8n nedir, nasıl kurulur? / What is n8n, how to install it** | [Sıfırdan Başlangıç](docs/tr/baslangic.md) | [Getting Started from Zero](docs/en/getting-started.md) |
 | **2. Google hesabını bağla / Connect your Google account** | [Google Bağlantısı](docs/tr/google-baglantisi.md) | [Google Credentials](docs/en/google-credentials.md) |
+| **Instagram paylaşımı için / For Instagram posting** | [Instagram Bağlantısı](docs/tr/instagram-baglantisi.md) | [Instagram Credentials](docs/en/instagram-credentials.md) |
 | **3. Bir akış seç ve kur / Pick a workflow and set it up** | [Aşağıdaki liste ↓](#akışlar--workflows) | [List below ↓](#akışlar--workflows) |
 
 ## Akışlar / Workflows
@@ -19,7 +20,8 @@
 | # | Akış / Workflow | Ne yapar / What it does | Servisler / Services | Rehber / Guide |
 |---|---|---|---|---|
 | 01 | Akıllı Fatura Ayrıştırıcı / Smart Invoice Parser | Gmail'deki PDF faturaları yapay zekâyla okur, tabloya ve Drive'a işler, hatalıları bildirir / Reads PDF invoices from Gmail with AI, logs them to Sheets and Drive, flags bad ones | Gmail, OpenAI, Google Drive, Google Sheets, Telegram | [TR](01-akilli-fatura-ayristirici/README.md) · [EN](01-akilli-fatura-ayristirici/README.en.md) |
-| 02 | Rakip Fiyat Takip Botu / Competitor Price Tracker | *Yakında / Coming soon* | | |
+| 02 | Otomatik Kısa Video Fabrikası / Auto Short Video Factory | Tablodaki fikirden yapay zekâyla 15 sn dikey video üretir, Telegram onayıyla YouTube Shorts ve Instagram Reels'e yükler / Turns a sheet idea into a 15 s vertical video with AI and posts it to YouTube Shorts and Instagram Reels after your Telegram approval | Sheets, OpenAI, Pexels, Creatomate, Telegram, YouTube, Instagram | [TR](02-otomatik-video-fabrikasi/README.md) · [EN](02-otomatik-video-fabrikasi/README.en.md) |
+| 03 | Rakip Fiyat Takip Botu / Competitor Price Tracker | *Yakında / Coming soon* | | |
 
 Sıradaki akışlar ve plan / Upcoming workflows and plan: [ROADMAP.md](ROADMAP.md)
 
@@ -52,8 +54,8 @@ n8n-workflows-collection/
 ├── README.md
 ├── ROADMAP.md
 ├── docs/
-│   ├── tr/                # başlangıç ve Google rehberleri
-│   └── en/                # getting started and Google guides
+│   ├── tr/                # başlangıç, Google ve Instagram rehberleri
+│   └── en/                # getting started, Google and Instagram guides
 ├── tools/
 │   └── render-preview.mjs # workflow.json → preview.png
 ├── 01-akilli-fatura-ayristirici/
@@ -61,7 +63,8 @@ n8n-workflows-collection/
 │   ├── preview.png        # tuval görüntüsü / canvas screenshot
 │   ├── README.md          # kurulum (TR)
 │   └── README.en.md       # setup (EN)
-└── 02-rakip-fiyat-takip-botu/
+├── 02-otomatik-video-fabrikasi/
+└── 03-rakip-fiyat-takip-botu/
 ```
 
 ## Önizleme görseli / Preview image

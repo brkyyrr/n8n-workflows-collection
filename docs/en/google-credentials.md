@@ -1,4 +1,4 @@
-# Google Credentials (Gmail, Drive, Sheets)
+# Google Credentials (Gmail, Drive, Sheets, YouTube)
 
 [🇹🇷 Türkçe](../tr/google-baglantisi.md) · 🇬🇧 English
 
@@ -71,6 +71,19 @@ No credit card is needed, and this use doesn't cost anything.
 ## 6. Repeat for Drive and Sheets
 
 On the Google Drive and Google Sheets nodes, click **Create new credential** and choose **Google Drive OAuth2 API** and **Google Sheets OAuth2 API** respectively. Paste **the same Client ID and Client Secret** and click **Sign in with Google** again. You don't need to create anything new in Google Cloud.
+
+---
+
+## Extra steps for YouTube
+
+For workflows that upload to YouTube (e.g. [02 · Auto Short Video Factory](../../02-otomatik-video-fabrikasi/README.en.md)):
+
+1. In the same Google Cloud project, find **YouTube Data API v3** as in step 2 and click **Enable**.
+2. In n8n, on the YouTube node, choose **Create new credential** → **YouTube OAuth2 API**.
+3. Paste **the same Client ID and Client Secret** and click **Sign in with Google**.
+4. When choosing an account, pick the **YouTube channel** the videos should go to. If you have more than one (for example a brand account), make sure you pick the right one.
+
+> **If videos upload as "private":** Google automatically makes videos private when they're uploaded from API projects that haven't been audited. You can make them public in YouTube Studio. For a permanent fix, fill in Google's [YouTube API audit form](https://support.google.com/youtube/contact/yt_api_form); it's free but can take a while.
 
 ---
 

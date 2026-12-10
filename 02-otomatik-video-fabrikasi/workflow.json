@@ -1,0 +1,1385 @@
+{
+  "name": "02 - Auto Short Video Factory (Otomatik Kısa Video Fabrikası)",
+  "nodes": [
+    {
+      "parameters": {
+        "width": 900,
+        "height": 250,
+        "content": "## Otomatik Kısa Video Fabrikası\n\nHer gün 10:00: Sheets'ten bir fikir al → yapay zekâ senaryo yazar → Pexels'ten arka plan videosu → Creatomate videoyu üretir → Telegram'dan **onayını ister** → YouTube Shorts + Instagram Reels'e yükler → tabloyu günceller.\n\n**Kurulum:** 7 credential bağla, `YOUR_SHEET_ID` ve `YOUR_IG_USER_ID` değerlerini değiştir, `YOUR_TELEGRAM_CHAT_ID` yaz. Ayrıntılar: README.md\n\n---\n\n## Auto Short Video Factory\n\nDaily at 10:00: take an idea from Sheets → AI writes the script → background clip from Pexels → Creatomate renders the video → Telegram **asks for your approval** → uploads to YouTube Shorts + Instagram Reels → updates the sheet.\n\n**Setup:** connect 7 credentials, replace `YOUR_SHEET_ID` and `YOUR_IG_USER_ID`, set `YOUR_TELEGRAM_CHAT_ID`. Details: README.en.md"
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000001",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -360
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 10
+            }
+          ]
+        }
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000002",
+      "name": "Every Day at 10:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "notes": "Her gün 10:00",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Fikirler",
+          "mode": "name"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "status",
+              "lookupValue": "bekliyor"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000003",
+      "name": "Get Waiting Ideas",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        220,
+        0
+      ],
+      "notes": "Bekleyen Fikirleri Al",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "maxItems": 1
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000004",
+      "name": "Pick One Idea",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "notes": "Bir Fikir Seç",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Fikirler",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Pick One Idea').first().json.row_number }}",
+            "status": "hazırlanıyor"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "topic",
+              "displayName": "topic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "language",
+              "displayName": "language",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "video_url",
+              "displayName": "video_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "youtube_url",
+              "displayName": "youtube_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "instagram_url",
+              "displayName": "instagram_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "published_at",
+              "displayName": "published_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000005",
+      "name": "Mark In Progress",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        660,
+        0
+      ],
+      "notes": "Hazırlanıyor Olarak İşaretle",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "hasOutputParser": true,
+        "text": "=You write scripts for 15-second vertical short videos (YouTube Shorts / Instagram Reels).\n\nTopic: {{ $('Pick One Idea').first().json.topic }}\nLanguage for ALL on-screen text, the title and the caption: {{ $('Pick One Idea').first().json.language === 'en' ? 'English' : 'Turkish' }}\n\nRules:\n- hook: max 8 words. A surprising question or a bold claim that stops the scroll.\n- scenes: exactly 3 lines, max 12 words each, one concrete idea per line.\n- cta: max 8 words, e.g. \"Follow for more tips\".\n- title: max 70 characters, no hashtags.\n- caption: 1-3 friendly sentences.\n- hashtags: 5-8 relevant hashtags, without the # sign.\n- search_keyword: 1-3 ENGLISH words to find matching vertical stock footage (e.g. \"coffee\", \"city night\", \"laptop work\").\n- No emojis in hook, scenes or cta: they may not render in the video."
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000006",
+      "name": "Write Video Script",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.5,
+      "position": [
+        880,
+        0
+      ],
+      "notes": "Video Senaryosunu Yaz",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {
+          "temperature": 0.8
+        }
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000007",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        860,
+        220
+      ],
+      "notes": "OpenAI Sohbet Modeli",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "schemaType": "fromJson",
+        "jsonSchemaExample": "{\n  \"hook\": \"Kahveyi yanlış saatte içiyor olabilirsin\",\n  \"scenes\": [\n    \"Uyandıktan sonraki ilk saat kortizol zaten yüksek\",\n    \"Kahveyi 90 dakika sonra içmek daha uzun enerji verir\",\n    \"Öğleden sonra 2den sonra kafeinsiz tercih et\"\n  ],\n  \"cta\": \"Daha fazlası için takip et\",\n  \"title\": \"Kahve içmek için en doğru saat\",\n  \"caption\": \"Sabah kahveni biraz ertelemeyi denedin mi? Farkı ilk hafta hissedeceksin.\",\n  \"hashtags\": [\n    \"kahve\",\n    \"enerji\",\n    \"sağlık\",\n    \"verimlilik\",\n    \"shorts\"\n  ],\n  \"search_keyword\": \"coffee morning\"\n}"
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000008",
+      "name": "Script Format",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        1000,
+        220
+      ],
+      "notes": "Senaryo Formatı",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "url": "https://api.pexels.com/v1/videos/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "={{ $json.output.search_keyword }}"
+            },
+            {
+              "name": "orientation",
+              "value": "portrait"
+            },
+            {
+              "name": "size",
+              "value": "medium"
+            },
+            {
+              "name": "per_page",
+              "value": "10"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000009",
+      "name": "Find Background Video",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1220,
+        0
+      ],
+      "notes": "Arka Plan Videosu Bul (Pexels)",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Senaryoyu, Pexels sonucunu ve tablo satırını tek bir video planında birleştir.\n// Combine the script, the Pexels result and the sheet row into one video plan.\nconst script = $('Write Video Script').first().json.output;\nconst idea = $('Pick One Idea').first().json;\nconst pexels = $input.first().json;\n\n// 1) Arka plan: dikey, 720p-1440p arası bir MP4 seç / pick a vertical MP4 between 720p and 1440p\nlet background = null;\nlet credit = null;\nfor (const v of pexels.videos ?? []) {\n  const file = (v.video_files ?? [])\n    .filter((f) => f.file_type === 'video/mp4' && f.height && f.width && f.height > f.width && f.height >= 1280 && f.height <= 2560)\n    .sort((a, b) => a.height - b.height)[0];\n  if (file) { background = file.link; credit = v.user?.name ?? 'Pexels'; break; }\n}\n\n// 2) Sahneler ve süreleri (kelime sayısına göre) / scenes and their timing (by word count)\nconst lines = [script.hook, ...(script.scenes ?? []).slice(0, 3), script.cta].filter(Boolean);\nconst secondsFor = (t) => Math.min(5, Math.max(2.5, t.split(/\\s+/).length * 0.42 + 1));\nlet t = 0;\nconst scenes = lines.map((text, i) => {\n  const d = Math.round(secondsFor(text) * 10) / 10;\n  const s = { text, time: Math.round(t * 10) / 10, duration: d, isHook: i === 0 };\n  t += d;\n  return s;\n});\nconst total = Math.round(t * 10) / 10;\n\n// 3) Creatomate RenderScript (1080x1920, MP4)\nconst fade = [\n  { time: 0, duration: 0.4, easing: 'quadratic-out', type: 'fade' },\n  { time: 'end', duration: 0.4, easing: 'quadratic-out', reversed: true, type: 'fade' },\n];\nconst elements = [];\nif (background) {\n  elements.push({ type: 'video', track: 1, source: background, duration: total, fit: 'cover', loop: true, volume: '0%' });\n}\nfor (const s of scenes) {\n  elements.push({\n    type: 'text', track: 2, time: s.time, duration: s.duration, text: s.text,\n    font_family: 'Aileron', font_size: s.isHook ? '9 vmin' : '7 vmin', line_height: '120%',\n    fill_color: '#ffffff', background_color: 'rgba(0,0,0,0.6)',\n    background_x_padding: '30%', background_y_padding: '20%',\n    width: '84%', x_alignment: '50%', y_alignment: '50%',\n    animations: fade,\n  });\n}\nif (credit) {\n  elements.push({\n    type: 'text', track: 3, time: 0, duration: total, text: `Video: ${credit} / Pexels`,\n    font_family: 'Aileron', font_size: '2.6 vmin', fill_color: 'rgba(255,255,255,0.8)',\n    y: '93%', width: '90%', x_alignment: '50%', y_alignment: '50%',\n  });\n}\n\nconst hashtags = (script.hashtags ?? []).map((h) => String(h).replace(/^#/, '').replace(/\\s+/g, '')).filter(Boolean);\nconst caption = [script.caption, hashtags.map((h) => '#' + h).join(' '), credit ? `🎥 ${credit} / Pexels` : ''].filter(Boolean).join('\\n\\n');\n\nreturn [{\n  json: {\n    row_number: idea.row_number,\n    topic: idea.topic,\n    title: script.title,\n    youtube_title: `${script.title} #Shorts`.slice(0, 100),\n    caption,\n    hashtags,\n    duration: total,\n    background_found: Boolean(background),\n    render_script: {\n      output_format: 'mp4', width: 1080, height: 1920, frame_rate: 30, duration: total,\n      fill_color: '#1e1b4b',\n      elements,\n    },\n  },\n}];\n"
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000010",
+      "name": "Build Video Plan",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        0
+      ],
+      "notes": "Video Planını Hazırla",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.creatomate.com/v2/renders",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.render_script) }}",
+        "options": {}
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000011",
+      "name": "Render Video",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1660,
+        0
+      ],
+      "notes": "Videoyu Üret (Creatomate)",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "amount": 20,
+        "unit": "seconds"
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000012",
+      "name": "Wait for Render",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1880,
+        0
+      ],
+      "notes": "20 Saniye Bekle",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "url": "=https://api.creatomate.com/v2/renders/{{ $json.id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000013",
+      "name": "Check Render",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2100,
+        0
+      ],
+      "notes": "Üretim Durumunu Kontrol Et",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "b2f0c002-0000-4000-8000-000000000014",
+                    "leftValue": "={{ $json.status }}",
+                    "rightValue": "succeeded",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ready"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "b2f0c002-0000-4000-8000-000000000015",
+                    "leftValue": "={{ $json.status }}",
+                    "rightValue": "failed",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "failed"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "wait"
+        }
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000016",
+      "name": "Render Status",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        2320,
+        0
+      ],
+      "notes": "Üretim Bitti mi?",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "=❌ Video üretilemedi / Render failed\n\nKonu / Topic: {{ $('Pick One Idea').first().json.topic }}\nHata / Error: {{ $json.error_message || $json.status }}\n\nTablodaki durumu tekrar \"bekliyor\" yaparsan yarın yeniden dener.\nSet the status back to \"bekliyor\" to retry tomorrow.",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000017",
+      "name": "Render Failed Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2560,
+        120
+      ],
+      "notes": "Üretim Hatası Uyarısı",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "message": "=🎬 Yeni video hazır / New video ready\n\n{{ $('Build Video Plan').first().json.title }}\n\n{{ $('Build Video Plan').first().json.caption }}\n\n▶️ {{ $json.url }}\n\nPaylaşılsın mı? / Publish it?",
+        "responseType": "approval",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "✅ Paylaş / Publish",
+            "disapproveLabel": "❌ Vazgeç / Skip"
+          }
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000018",
+      "name": "Ask for Approval",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        760
+      ],
+      "notes": "Onay İste (Telegram)",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "b2f0c002-0000-4000-8000-000000000019",
+              "leftValue": "={{ $json.data.approved }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000020",
+      "name": "Approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        440,
+        760
+      ],
+      "notes": "Onaylandı mı?",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Fikirler",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Pick One Idea').first().json.row_number }}",
+            "status": "reddedildi",
+            "video_url": "={{ $('Check Render').first().json.url }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "topic",
+              "displayName": "topic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "language",
+              "displayName": "language",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "video_url",
+              "displayName": "video_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "youtube_url",
+              "displayName": "youtube_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "instagram_url",
+              "displayName": "instagram_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "published_at",
+              "displayName": "published_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000021",
+      "name": "Mark Skipped",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        680,
+        1100
+      ],
+      "notes": "Reddedildi Olarak İşaretle",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Check Render').first().json.url }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000022",
+      "name": "Download Video",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        600
+      ],
+      "notes": "Videoyu İndir",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "resource": "video",
+        "operation": "upload",
+        "title": "={{ $('Build Video Plan').first().json.youtube_title }}",
+        "regionCode": "TR",
+        "categoryId": "22",
+        "binaryProperty": "data",
+        "options": {
+          "description": "={{ $('Build Video Plan').first().json.caption }}",
+          "privacyStatus": "public",
+          "selfDeclaredMadeForKids": false,
+          "tags": "={{ $('Build Video Plan').first().json.hashtags.join(',') }}"
+        }
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000023",
+      "name": "Upload to YouTube",
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [
+        900,
+        600
+      ],
+      "notes": "YouTube Shorts'a Yükle",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "hostUrl": "graph.facebook.com",
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v25.0",
+        "node": "YOUR_IG_USER_ID",
+        "edge": "media",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "media_type",
+                "value": "REELS"
+              },
+              {
+                "name": "video_url",
+                "value": "={{ $('Check Render').first().json.url }}"
+              },
+              {
+                "name": "caption",
+                "value": "={{ $('Build Video Plan').first().json.caption }}"
+              },
+              {
+                "name": "share_to_feed",
+                "value": "true"
+              }
+            ]
+          }
+        }
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000024",
+      "name": "Create Instagram Reel",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        680,
+        900
+      ],
+      "notes": "Instagram Reel Hazırla",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "amount": 30,
+        "unit": "seconds"
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000025",
+      "name": "Wait for Instagram",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        900,
+        900
+      ],
+      "notes": "30 Saniye Bekle",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "hostUrl": "graph.facebook.com",
+        "httpRequestMethod": "GET",
+        "graphApiVersion": "v25.0",
+        "node": "={{ $json.id }}",
+        "edge": "",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "fields",
+                "value": "id,status_code,status"
+              }
+            ]
+          }
+        }
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000026",
+      "name": "Check Reel Status",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        900
+      ],
+      "notes": "Reel Durumunu Kontrol Et",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "b2f0c002-0000-4000-8000-000000000027",
+                    "leftValue": "={{ $json.status_code }}",
+                    "rightValue": "FINISHED",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ready"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "b2f0c002-0000-4000-8000-000000000028",
+                    "leftValue": "={{ $json.status_code }}",
+                    "rightValue": "ERROR",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "error"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "wait"
+        }
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000029",
+      "name": "Reel Status",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1340,
+        900
+      ],
+      "notes": "Reel Hazır mı?",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "hostUrl": "graph.facebook.com",
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v25.0",
+        "node": "YOUR_IG_USER_ID",
+        "edge": "media_publish",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "creation_id",
+                "value": "={{ $json.id }}"
+              }
+            ]
+          }
+        }
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000030",
+      "name": "Publish Reel",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        1580,
+        840
+      ],
+      "notes": "Reel'i Yayınla",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "hostUrl": "graph.facebook.com",
+        "httpRequestMethod": "GET",
+        "graphApiVersion": "v25.0",
+        "node": "={{ $json.id }}",
+        "edge": "",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "fields",
+                "value": "permalink"
+              }
+            ]
+          }
+        }
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000031",
+      "name": "Get Reel Link",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        1800,
+        840
+      ],
+      "notes": "Reel Linkini Al",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "=❌ Instagram Reel yayınlanamadı / Instagram Reel failed\n\nHata kodu / Error: {{ $json.status }}\nVideo: {{ $('Check Render').first().json.url }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000032",
+      "name": "Instagram Error Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1580,
+        1060
+      ],
+      "notes": "Instagram Hata Uyarısı",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000033",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        2040,
+        680
+      ],
+      "notes": "Birleştir",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Fikirler",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Pick One Idea').first().json.row_number }}",
+            "status": "yayınlandı",
+            "video_url": "={{ $('Check Render').first().json.url }}",
+            "youtube_url": "={{ 'https://youtube.com/shorts/' + $('Upload to YouTube').first().json.id }}",
+            "instagram_url": "={{ $('Get Reel Link').first().json.permalink }}",
+            "published_at": "={{ $now.toFormat('yyyy-MM-dd HH:mm') }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "topic",
+              "displayName": "topic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "language",
+              "displayName": "language",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "video_url",
+              "displayName": "video_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "youtube_url",
+              "displayName": "youtube_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "instagram_url",
+              "displayName": "instagram_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "published_at",
+              "displayName": "published_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000034",
+      "name": "Mark Published",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2260,
+        680
+      ],
+      "notes": "Yayınlandı Olarak İşaretle",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "=✅ Yayında / Published\n\n{{ $('Build Video Plan').first().json.title }}\n\nYouTube: https://youtube.com/shorts/{{ $('Upload to YouTube').first().json.id }}\nInstagram: {{ $('Get Reel Link').first().json.permalink }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b2f0c002-0000-4000-8000-000000000035",
+      "name": "Published Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2480,
+        680
+      ],
+      "notes": "Yayınlandı Bildirimi",
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "Every Day at 10:00": {
+      "main": [
+        [
+          {
+            "node": "Get Waiting Ideas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Waiting Ideas": {
+      "main": [
+        [
+          {
+            "node": "Pick One Idea",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick One Idea": {
+      "main": [
+        [
+          {
+            "node": "Mark In Progress",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark In Progress": {
+      "main": [
+        [
+          {
+            "node": "Write Video Script",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Write Video Script",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Script Format": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Write Video Script",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Video Script": {
+      "main": [
+        [
+          {
+            "node": "Find Background Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Background Video": {
+      "main": [
+        [
+          {
+            "node": "Build Video Plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Video Plan": {
+      "main": [
+        [
+          {
+            "node": "Render Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Render Video": {
+      "main": [
+        [
+          {
+            "node": "Wait for Render",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for Render": {
+      "main": [
+        [
+          {
+            "node": "Check Render",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Render": {
+      "main": [
+        [
+          {
+            "node": "Render Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Render Status": {
+      "main": [
+        [
+          {
+            "node": "Ask for Approval",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Render Failed Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait for Render",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask for Approval": {
+      "main": [
+        [
+          {
+            "node": "Approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved?": {
+      "main": [
+        [
+          {
+            "node": "Download Video",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create Instagram Reel",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark Skipped",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Video": {
+      "main": [
+        [
+          {
+            "node": "Upload to YouTube",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload to YouTube": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Instagram Reel": {
+      "main": [
+        [
+          {
+            "node": "Wait for Instagram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for Instagram": {
+      "main": [
+        [
+          {
+            "node": "Check Reel Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Reel Status": {
+      "main": [
+        [
+          {
+            "node": "Reel Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reel Status": {
+      "main": [
+        [
+          {
+            "node": "Publish Reel",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Instagram Error Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait for Instagram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish Reel": {
+      "main": [
+        [
+          {
+            "node": "Get Reel Link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Reel Link": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Mark Published",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Published": {
+      "main": [
+        [
+          {
+            "node": "Published Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "active": false,
+  "tags": []
+}

@@ -33,6 +33,10 @@ const LOOKS = [
   [/googleDrive/i, '△', '#1a73e8'],
   [/airtable/i, '▤', '#fcb400'],
   [/notion/i, 'N', '#000000'],
+  [/youTube/i, '▶', '#ff0000'],
+  [/facebookGraphApi|instagram/i, '◎', '#d62976'],
+  [/outputParser/i, '⧉', '#7c5cff'],
+  [/\.limit$/i, '⊟', '#3a76f0'],
   [/lmChat|openAi|anthropic|gemini|ollama/i, '✦', '#10a37f'],
   [/memory/i, '🗂️', '#7c5cff'],
   [/agent|informationExtractor|chainLlm|textClassifier|sentimentAnalysis/i, '🧠', '#7c5cff'],
@@ -71,7 +75,12 @@ const subtitle = (n) => {
   if (/telegram/.test(t)) return p.operation ?? 'send message';
   if (/googleDrive/.test(t)) return p.operation ?? 'upload';
   if (/lmChat/.test(t)) return typeof p.model === 'object' ? p.model.value : (p.model ?? '');
-  if (/httpRequest/.test(t)) return `${p.method ?? 'GET'} ${(p.url ?? '').replace(/^=/, '')}`.slice(0, 28);
+  if (/httpRequest/.test(t)) {
+    const host = (p.url ?? '').match(/^=?https?:\/\/([^/{]+)/)?.[1];
+    return `${p.method ?? 'GET'} ${host ?? '· dynamic URL'}`;
+  }
+  if (/facebookGraphApi/.test(t)) return `${p.httpRequestMethod ?? 'GET'} ${p.edge ? '/' + p.edge : 'node'}`;
+  if (/telegram/.test(t) && p.operation === 'sendAndWait') return 'send and wait';
   return p.operation ?? '';
 };
 
@@ -149,13 +158,22 @@ function render(wf) {
   const X = (v) => v - minX;
   const Y = (v) => v - minY + HEADER;
 
-  const outCount = (name) => {
-    const n = byName[name];
-    const arrs = conns[name]?.main?.length ?? 1;
-    if (/\.if$/.test(n.type)) return 2;
-    return Math.max(arrs, 1);
+  const switchLabels = (n) => {
+    const rules = n.parameters?.rules?.values ?? [];
+    const labels = rules.map((r, i) => (r.renameOutput && r.outputKey) || String(i));
+    if (n.parameters?.options?.fallbackOutput === 'extra') labels.push(n.parameters.options.renameFallbackOutput || 'Fallback');
+    return labels;
   };
-  const outLabels = (name) => (/\.if$/.test(byName[name].type) ? ['true', 'false'] : []);
+  const outLabels = (name) => {
+    const n = byName[name];
+    if (/\.if$/.test(n.type)) return ['true', 'false'];
+    if (/\.switch$/.test(n.type)) return switchLabels(n);
+    return [];
+  };
+  const outCount = (name) => {
+    const arrs = conns[name]?.main?.length ?? 1;
+    return Math.max(arrs, outLabels(name).length, 1);
+  };
 
   const portY = (g, i, n) => g.y + (g.h * (i + 1)) / (n + 1);
 
@@ -177,9 +195,11 @@ function render(wf) {
             if (x2 > x1 + 20) {
               const k = Math.max(50, (x2 - x1) / 2);
               d = `M${x1},${y1} C${x1 + k},${y1} ${x2 - k},${y2} ${x2},${y2}`;
-            } else { // backwards loop: go below
-              const low = Math.max(y1, y2) + 90;
-              d = `M${x1},${y1} C${x1 + 60},${y1} ${x1 + 60},${low} ${x1},${low} L${x2},${low} C${x2 - 60},${low} ${x2 - 60},${y2} ${x2},${y2}`;
+            } else {
+              // backwards: a loop on the same row goes below it; a jump to a lower row runs through the gap between rows
+              const low = Math.abs(y2 - y1) > 300 ? (y1 + y2) / 2 : Math.max(y1, y2) + 90;
+              const r = 40;
+              d = `M${x1},${y1} C${x1 + r},${y1} ${x1 + r},${low} ${x1},${low} L${x2},${low} C${x2 - r},${low} ${x2 - r},${y2} ${x2},${y2}`;
             }
             edges += `<path d="${d}" class="edge"/>`;
             edges += `<path d="M${x2 - 9},${y2 - 5} L${x2 - 1},${y2} L${x2 - 9},${y2 + 5}" class="arrow"/>`;
