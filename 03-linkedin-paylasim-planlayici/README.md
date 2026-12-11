@@ -106,7 +106,7 @@ publish_at	text	image_url	status	post_url	posted_at	note
 |---|---|---|
 | `publish_at` | Paylaşım tarihi ve saati | `2026-12-15 09:00` |
 | `text` | Gönderinin metni, en fazla 3000 karakter. Hücrede yeni satıra geçmek için **Ctrl+Enter**. | |
-| `image_url` | İsteğe bağlı. Görselin **doğrudan** linki (sonu `.png` / `.jpg` olan, tarayıcıda açınca yalnızca görseli gösteren link) | `https://raw.githubusercontent.com/.../preview.png` |
+| `image_url` | İsteğe bağlı. Görselin **doğrudan** linki (sonu `.png` / `.jpg` olan, tarayıcıda açınca yalnızca görseli gösteren link) | `https://raw.githubusercontent.com/.../kapak.png` |
 | `status` | `bekliyor` | `bekliyor` |
 
 > **Tarihlerle ilgili bir ipucu:** Google Sheets bazen tarihi kendi biçimine çeviriyor (`15.12.2026 09:00:00` gibi). Akış bu biçimleri de tanıyor. Yine de içiniz rahat etsin isterseniz `publish_at` sütununu seçip **Biçim → Sayı → Düz metin** yapın, sonra tarihleri yazın.

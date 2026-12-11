@@ -65,6 +65,7 @@ n8n-workflows-collection/
 ├── 01-akilli-fatura-ayristirici/
 │   ├── workflow.json      # credential'sız n8n çıktısı / credential-free export
 │   ├── preview.png        # tuval görüntüsü / canvas screenshot
+│   ├── kapak.png          # 4:5 paylaşım kapağı / 4:5 share cover
 │   ├── README.md          # kurulum (TR)
 │   └── README.en.md       # setup (EN)
 ├── 02-otomatik-video-fabrikasi/

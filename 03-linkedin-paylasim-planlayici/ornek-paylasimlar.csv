@@ -10,7 +10,9 @@ Ne yapıyor?
 
 En sevdiğim kısım son madde: yapay zekâya körü körüne güvenmiyor, kendi çıktısını kontrol ediyor. Şüpheli olanı insana bırakıyor.
 
-Akış açık kaynak. JSON'u içe aktar, 5 credential bağla, çalışsın.
+Akışı ve adım adım kurulum rehberini açık kaynak olarak paylaştım. JSON'u içe aktarıp 5 hesabı bağlamanız yeterli.
+
+Sizin en çok vaktinizi alan tekrar eden iş hangisi?
 
 ---
 
@@ -25,14 +27,16 @@ What it does:
 
 My favorite part is the last one: it doesn't blindly trust the AI. It checks its own output and hands the doubtful ones to a human.
 
-It's open source. Import the JSON, connect 5 credentials, done.
+I've shared the workflow and a step-by-step setup guide as open source. Import the JSON, connect 5 accounts, and you're set.
+
+What repetitive task eats most of your time?
 
 🛠 Tech Stack & Nodes
 n8n · Gmail Trigger · Code (JS) · Extract from File · Information Extractor (LangChain) · OpenAI Chat Model · Google Drive · Merge · Google Sheets · IF · Telegram
 
 🔗 Repo: https://github.com/brkyyrr/n8n-workflows-collection/tree/main/01-akilli-fatura-ayristirici
 
-#n8n #automation #otomasyon #AI #yapayzeka #nocode #muhasebe #accounting",https://raw.githubusercontent.com/brkyyrr/n8n-workflows-collection/main/01-akilli-fatura-ayristirici/preview.png,bekliyor,,,
+#n8n #automation #otomasyon #AI #yapayzeka #nocode #muhasebe #accounting",https://raw.githubusercontent.com/brkyyrr/n8n-workflows-collection/main/01-akilli-fatura-ayristirici/kapak.png,bekliyor,,,
 2026-12-17 09:00,"Her gün bir Reels/Shorts videosu = haftada ~4 saat senaryo, montaj ve yükleme.
 Şimdi tabloya bir satır yazıyorum, Telegram'da ""Paylaş""a basıyorum. Gerisini n8n yapıyor. 🎬⚡
 
@@ -42,9 +46,11 @@ Ne yapıyor?
 ▪️ Yayından önce Telegram'dan onayımı istiyor ✅ / ❌
 ▪️ Onaylarsam YouTube Shorts + Instagram Reels'e yüklüyor, linkleri tabloya yazıyor
 
-Bence en önemli kısım onay adımı. Yapay zekâ senin adınla konuşuyorsa son söz sende olmalı.
+Bence en önemli kısım onay adımı. Yapay zekâ sizin adınıza konuşuyorsa son söz sizde olmalı.
 
-Akış açık kaynak ve hiç n8n kullanmamış biri için adım adım anlatıldı: Instagram token'ından YouTube ""private"" kilidine kadar.
+Akışı açık kaynak olarak paylaştım ve n8n'i hiç kullanmamış biri için adım adım anlattım: Instagram token'ından YouTube'un ""private"" kilidine kadar.
+
+Siz bu akışla hangi konuda video üretirdiniz?
 
 ---
 
@@ -59,14 +65,16 @@ What it does:
 
 The approval step matters most to me. If AI speaks in your name, you should have the final say.
 
-It's open source and explained step by step for someone who has never used n8n, from the Instagram token to YouTube's ""private"" lock.
+I've shared it as open source and explained it step by step for someone who has never used n8n, from the Instagram token to YouTube's ""private"" lock.
+
+What topic would you make videos about with it?
 
 🛠 Tech Stack & Nodes
 n8n · Schedule Trigger · Google Sheets · Basic LLM Chain + Structured Output Parser · OpenAI · HTTP Request (Pexels, Creatomate) · Code · Wait + Switch (polling) · Telegram Send & Wait · YouTube · Facebook Graph API (Instagram Reels) · Merge
 
 🔗 Repo: https://github.com/brkyyrr/n8n-workflows-collection/tree/main/02-otomatik-video-fabrikasi
 
-#n8n #automation #otomasyon #AI #yapayzeka #contentcreation #reels #youtubeshorts #nocode",https://raw.githubusercontent.com/brkyyrr/n8n-workflows-collection/main/02-otomatik-video-fabrikasi/preview.png,bekliyor,,,
+#n8n #automation #otomasyon #AI #yapayzeka #contentcreation #reels #youtubeshorts #nocode",https://raw.githubusercontent.com/brkyyrr/n8n-workflows-collection/main/02-otomatik-video-fabrikasi/kapak.png,bekliyor,,,
 2026-12-22 09:00,"Bu gönderiyi ben paylaşmadım. n8n paylaştı. 🤖
 Ama ""Paylaş"" tuşuna yine ben bastım, Telegram'dan.
 
@@ -77,6 +85,8 @@ Nasıl çalışıyor?
 ▪️ Gönderi linki ve saati tabloya kendiliğinden işleniyor
 
 Haftalık içerik planını pazar akşamı 20 dakikada hazırlayıp gerisini unutuyorum. Onay adımı sayesinde yanlış saatte yanlış gönderi çıkma riski de yok.
+
+Akışı ve hazır örnek tabloyu açık kaynak olarak paylaştım. Siz LinkedIn gönderilerinizi nasıl planlıyorsunuz?
 
 ---
 
@@ -91,9 +101,11 @@ How it works:
 
 I plan the week's content in 20 minutes on Sunday evening and forget about it. The approval step means no wrong post at the wrong time.
 
+I've shared the workflow and a ready sample sheet as open source. How do you plan your LinkedIn posts?
+
 🛠 Tech Stack & Nodes
 n8n · Schedule Trigger · Google Sheets · Code (Luxon) · Telegram Send & Wait · IF · HTTP Request · LinkedIn · Error Output
 
 🔗 Repo: https://github.com/brkyyrr/n8n-workflows-collection/tree/main/03-linkedin-paylasim-planlayici
 
-#n8n #automation #otomasyon #linkedin #contentmarketing #nocode #içerikplanı",https://raw.githubusercontent.com/brkyyrr/n8n-workflows-collection/main/03-linkedin-paylasim-planlayici/preview.png,bekliyor,,,
+#n8n #automation #otomasyon #linkedin #contentmarketing #nocode #içerikplanı",https://raw.githubusercontent.com/brkyyrr/n8n-workflows-collection/main/03-linkedin-paylasim-planlayici/kapak.png,bekliyor,,,

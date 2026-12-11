@@ -108,7 +108,7 @@ publish_at	text	image_url	status	post_url	posted_at	note
 |---|---|---|
 | `publish_at` | Date and time to post | `2026-12-15 09:00` |
 | `text` | The post text, at most 3000 characters. Use **Ctrl+Enter** for a new line inside a cell. | |
-| `image_url` | Optional. A **direct** link to the image (ends in `.png` / `.jpg` and opens only the image in a browser) | `https://raw.githubusercontent.com/.../preview.png` |
+| `image_url` | Optional. A **direct** link to the image (ends in `.png` / `.jpg` and opens only the image in a browser) | `https://raw.githubusercontent.com/.../kapak.png` |
 | `status` | `bekliyor` | `bekliyor` |
 
 > **Date tip:** Google Sheets sometimes converts dates to its own format (like `12/15/2026 9:00:00`). The workflow understands those too. To be safe, select the `publish_at` column → **Format → Number → Plain text** before typing dates.
