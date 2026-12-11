@@ -1,0 +1,4 @@
+# Metin dosyaları depoda her zaman LF satır sonuyla saklanır.
+# Text files are always stored with LF line endings in the repo.
+* text=auto eol=lf
+*.png binary
