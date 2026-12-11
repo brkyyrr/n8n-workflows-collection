@@ -15,6 +15,8 @@ Every workflow ships as the same bundle: `workflow.json` + `preview.png` + TR/EN
 | 01 · LinkedIn paylaşımı ve video kaydı / LinkedIn post and video | ⏳ |
 | 02 · Otomatik Kısa Video Fabrikası: JSON, README TR/EN, preview, Instagram rehberi / Instagram guide | ✅ |
 | 02 · n8n'de uçtan uca test (Creatomate, YouTube, Instagram) / end-to-end test in n8n | ⏳ |
+| 03 · LinkedIn Paylaşım Planlayıcı: JSON, README TR/EN, preview, LinkedIn rehberi, örnek tablo / LinkedIn guide, sample sheet | ✅ |
+| 03 · n8n'de test ve ilk gerçek paylaşım (01 tanıtım gönderisi) / test in n8n and first real post | ⏳ |
 | `LICENSE` dosyası / file (MIT) | ✅ |
 | GitHub.a yayın / publish to GitHub | ✅ |
 
@@ -22,17 +24,19 @@ Every workflow ships as the same bundle: `workflow.json` + `preview.png` + TR/EN
 
 Sıralama: en çok istenenler önce. 02 (video) topluluktan gelen talep üzerine öne alındı.
 Order: most-requested first. 02 (video) was moved up after community requests.
+03 (LinkedIn) eklendi: bu repodaki gönderiler artık bu akışla paylaşılıyor. / 03 (LinkedIn) added: this repo's own posts are now shared with it.
 
 | # | Akış / Workflow | Kısaca / In short | Ana düğümler / Key nodes |
 |---|---|---|---|
 | 01 | Akıllı Fatura Ayrıştırıcı / Smart Invoice Parser | PDF fatura → tablo + arşiv + uyarı / PDF invoice → sheet + archive + alert | Gmail, Information Extractor, Drive, Sheets, Telegram |
 | 02 | Otomatik Kısa Video Fabrikası / Auto Short Video Factory | Fikirden onaylı Shorts + Reels yayınına / From idea to approved Shorts + Reels | Schedule, Sheets, LLM Chain, Pexels, Creatomate, Telegram (send & wait), YouTube, Graph API |
-| 03 | Rakip Fiyat Takip Botu / Competitor Price Tracker | Ürün sayfalarını her gün tarar, fiyat düşünce haber verir / Checks product pages daily, alerts on price drops | Schedule, HTTP Request, HTML, Sheets, IF, Telegram |
-| 04 | E-posta Sınıflandırıcı / Email Triage | Gelen kutusunu etiketler, yanıt taslağı hazırlar / Labels the inbox, drafts replies | Gmail Trigger, Text Classifier, Gmail (draft) |
-| 05 | Form → CRM Lead Akışı / Form-to-CRM Leads | Formdan gelen adayı zenginleştirir, CRM'e yazar, ekibe bildirir / Enriches form leads, writes to CRM, pings the team | Webhook, HTTP Request, HubSpot/Sheets, Slack |
-| 06 | Haftalık Rapor Botu / Weekly Report Bot | Tablodaki verileri yapay zekâyla özetleyip pazartesi sabahı e-postalar / AI-summarizes sheet data and emails it Monday morning | Schedule, Sheets, Basic LLM Chain, Gmail |
-| 07 | Belgelerinle Konuşan Telegram Asistanı / Telegram Doc Assistant | Drive'daki dokümanlara soru-cevap (RAG) / Q&A over your Drive docs (RAG) | Telegram Trigger, AI Agent, Vector Store, Drive |
-| 08 | e-Fatura XML Okuyucu / e-Invoice XML Reader | 01'in yapay zekâsız kardeşi: UBL XML'i doğrudan okur / AI-free sibling of 01: reads UBL XML directly | Gmail, Extract from File (XML), Sheets |
+| 03 | LinkedIn Paylaşım Planlayıcı / LinkedIn Post Scheduler | Planlı gönderi → Telegram onayı → LinkedIn / Scheduled post → Telegram approval → LinkedIn | Schedule, Sheets, Code (Luxon), Telegram (send & wait), LinkedIn, error output |
+| 04 | Rakip Fiyat Takip Botu / Competitor Price Tracker | Ürün sayfalarını her gün tarar, fiyat düşünce haber verir / Checks product pages daily, alerts on price drops | Schedule, HTTP Request, HTML, Sheets, IF, Telegram |
+| 05 | E-posta Sınıflandırıcı / Email Triage | Gelen kutusunu etiketler, yanıt taslağı hazırlar / Labels the inbox, drafts replies | Gmail Trigger, Text Classifier, Gmail (draft) |
+| 06 | Form → CRM Lead Akışı / Form-to-CRM Leads | Formdan gelen adayı zenginleştirir, CRM'e yazar, ekibe bildirir / Enriches form leads, writes to CRM, pings the team | Webhook, HTTP Request, HubSpot/Sheets, Slack |
+| 07 | Haftalık Rapor Botu / Weekly Report Bot | Tablodaki verileri yapay zekâyla özetleyip pazartesi sabahı e-postalar / AI-summarizes sheet data and emails it Monday morning | Schedule, Sheets, Basic LLM Chain, Gmail |
+| 08 | Belgelerinle Konuşan Telegram Asistanı / Telegram Doc Assistant | Drive'daki dokümanlara soru-cevap (RAG) / Q&A over your Drive docs (RAG) | Telegram Trigger, AI Agent, Vector Store, Drive |
+| 09 | e-Fatura XML Okuyucu / e-Invoice XML Reader | 01'in yapay zekâsız kardeşi: UBL XML'i doğrudan okur / AI-free sibling of 01: reads UBL XML directly | Gmail, Extract from File (XML), Sheets |
 
 Tempo önerisi: haftada bir akış. Salı yayın, perşembe kısa video, ayın sonunda bir "ayın akışları" özeti.
 Suggested pace: one workflow a week. Publish on Tuesday, short video on Thursday, a monthly roundup at the end of the month.

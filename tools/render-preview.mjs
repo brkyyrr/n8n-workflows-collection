@@ -34,6 +34,7 @@ const LOOKS = [
   [/airtable/i, '▤', '#fcb400'],
   [/notion/i, 'N', '#000000'],
   [/youTube/i, '▶', '#ff0000'],
+  [/linkedIn/i, 'in', '#0a66c2'],
   [/facebookGraphApi|instagram/i, '◎', '#d62976'],
   [/outputParser/i, '⧉', '#7c5cff'],
   [/\.limit$/i, '⊟', '#3a76f0'],
@@ -166,9 +167,12 @@ function render(wf) {
   };
   const outLabels = (name) => {
     const n = byName[name];
-    if (/\.if$/.test(n.type)) return ['true', 'false'];
-    if (/\.switch$/.test(n.type)) return switchLabels(n);
-    return [];
+    let labels = [];
+    if (/\.if$/.test(n.type)) labels = ['true', 'false'];
+    else if (/\.switch$/.test(n.type)) labels = switchLabels(n);
+    // "On Error: Continue (using error output)" adds an extra error output
+    if (n.onError === 'continueErrorOutput') labels = [...(labels.length ? labels : ['success']), 'error'];
+    return labels;
   };
   const outCount = (name) => {
     const arrs = conns[name]?.main?.length ?? 1;

@@ -1,0 +1,916 @@
+{
+  "name": "03 - LinkedIn Post Scheduler (LinkedIn Paylaşım Planlayıcı)",
+  "nodes": [
+    {
+      "parameters": {
+        "width": 900,
+        "height": 230,
+        "content": "## LinkedIn Paylaşım Planlayıcı\n\nHer 15 dakikada bir tabloya bakar. Zamanı gelen gönderi için Telegram'dan **onayını ister**, onaylarsan LinkedIn'de senin adınla paylaşır ve linki tabloya yazar.\n\n**Kurulum:** Sheets, Telegram ve LinkedIn bağlantısı · `YOUR_SHEET_ID`, `YOUR_TELEGRAM_CHAT_ID` · LinkedIn düğümlerinde **Person** seç. Ayrıntılar: README.md\n\n---\n\n## LinkedIn Post Scheduler\n\nChecks the sheet every 15 minutes. When a post is due, Telegram **asks for your approval**; if you approve, it posts on LinkedIn as you and writes the link back to the sheet.\n\n**Setup:** Sheets, Telegram and LinkedIn credentials · `YOUR_SHEET_ID`, `YOUR_TELEGRAM_CHAT_ID` · pick the **Person** in the LinkedIn nodes. Details: README.en.md"
+      },
+      "id": "c3f0c003-0000-4000-8000-000000000001",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -480
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "id": "c3f0c003-0000-4000-8000-000000000002",
+      "name": "Every 15 Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "notes": "15 Dakikada Bir",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Paylasimlar",
+          "mode": "name"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "status",
+              "lookupValue": "bekliyor"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c3f0c003-0000-4000-8000-000000000003",
+      "name": "Get Waiting Posts",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        220,
+        0
+      ],
+      "notes": "Bekleyen Gönderileri Al",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Zamanı gelmiş (publish_at <= şimdi) ilk gönderiyi seç.\n// Pick the first post whose publish time has come (publish_at <= now).\nconst formats = ['yyyy-MM-dd HH:mm', 'yyyy-MM-dd HH:mm:ss', 'dd.MM.yyyy HH:mm', 'dd.MM.yyyy HH:mm:ss', 'd.M.yyyy H:mm', 'd.M.yyyy H:mm:ss', 'M/d/yyyy H:mm:ss', 'M/d/yyyy H:mm'];\nconst parse = (value) => {\n  const s = String(value ?? '').trim();\n  if (!s) return null;\n  for (const f of formats) {\n    const d = DateTime.fromFormat(s, f, { zone: $now.zone });\n    if (d.isValid) return d;\n  }\n  const iso = DateTime.fromISO(s, { zone: $now.zone });\n  return iso.isValid ? iso : null;\n};\n\nconst due = $input.all()\n  .map((item) => ({ row: item.json, at: parse(item.json.publish_at) }))\n  .filter((p) => p.at && p.at <= $now && String(p.row.text ?? '').trim())\n  .sort((a, b) => a.at.toMillis() - b.at.toMillis());\n\nif (!due.length) return []; // zamanı gelen gönderi yok / nothing is due yet\n\nconst { row, at } = due[0];\nconst text = String(row.text).trim();\nreturn [{\n  json: {\n    row_number: row.row_number,\n    publish_at: at.toFormat('yyyy-MM-dd HH:mm'),\n    text,\n    chars: text.length,\n    too_long: text.length > 3000,\n    image_url: String(row.image_url ?? '').trim(),\n  },\n}];\n"
+      },
+      "id": "c3f0c003-0000-4000-8000-000000000004",
+      "name": "Pick Due Post",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "notes": "Zamanı Gelen Gönderiyi Seç",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Paylasimlar",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Pick Due Post').first().json.row_number }}",
+            "status": "onay bekliyor"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "publish_at",
+              "displayName": "publish_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "text",
+              "displayName": "text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "image_url",
+              "displayName": "image_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "post_url",
+              "displayName": "post_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "posted_at",
+              "displayName": "posted_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "note",
+              "displayName": "note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c3f0c003-0000-4000-8000-000000000005",
+      "name": "Mark Awaiting Approval",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        660,
+        0
+      ],
+      "notes": "Onay Bekliyor Yap",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "message": "=📣 LinkedIn gönderisi hazır / LinkedIn post ready\n🕘 {{ $('Pick Due Post').first().json.publish_at }} · {{ $('Pick Due Post').first().json.chars }}/3000 karakter{{ $('Pick Due Post').first().json.too_long ? ' ⚠️ ÇOK UZUN / TOO LONG' : '' }}\n🖼 Görsel / Image: {{ $('Pick Due Post').first().json.image_url ? 'var / yes' : 'yok / no' }}\n\n{{ $('Pick Due Post').first().json.text.slice(0, 3300) }}",
+        "responseType": "approval",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "✅ Paylaş / Post",
+            "disapproveLabel": "❌ Vazgeç / Skip"
+          }
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "c3f0c003-0000-4000-8000-000000000006",
+      "name": "Ask for Approval",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        880,
+        0
+      ],
+      "notes": "Onay İste (Telegram)",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c3f0c003-0000-4000-8000-000000000007",
+              "leftValue": "={{ $json.data.approved }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c3f0c003-0000-4000-8000-000000000008",
+      "name": "Approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        0
+      ],
+      "notes": "Onaylandı mı?",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Paylasimlar",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Pick Due Post').first().json.row_number }}",
+            "status": "reddedildi"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "publish_at",
+              "displayName": "publish_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "text",
+              "displayName": "text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "image_url",
+              "displayName": "image_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "post_url",
+              "displayName": "post_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "posted_at",
+              "displayName": "posted_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "note",
+              "displayName": "note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c3f0c003-0000-4000-8000-000000000009",
+      "name": "Mark Skipped",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1340,
+        240
+      ],
+      "notes": "Reddedildi Yap",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c3f0c003-0000-4000-8000-000000000010",
+              "leftValue": "={{ $('Pick Due Post').first().json.image_url }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c3f0c003-0000-4000-8000-000000000011",
+      "name": "Has Image?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1340,
+        -100
+      ],
+      "notes": "Görsel Var mı?",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Pick Due Post').first().json.image_url }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "id": "c3f0c003-0000-4000-8000-000000000012",
+      "name": "Download Image",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1580,
+        -220
+      ],
+      "notes": "Görseli İndir",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "authentication": "standard",
+        "postAs": "person",
+        "person": "",
+        "text": "={{ $('Pick Due Post').first().json.text }}",
+        "shareMediaCategory": "IMAGE",
+        "binaryPropertyName": "data",
+        "additionalFields": {
+          "visibility": "PUBLIC"
+        }
+      },
+      "id": "c3f0c003-0000-4000-8000-000000000013",
+      "name": "Post with Image",
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        1800,
+        -220
+      ],
+      "onError": "continueErrorOutput",
+      "notes": "Görselli Paylaş",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "authentication": "standard",
+        "postAs": "person",
+        "person": "",
+        "text": "={{ $('Pick Due Post').first().json.text }}",
+        "shareMediaCategory": "NONE",
+        "additionalFields": {
+          "visibility": "PUBLIC"
+        }
+      },
+      "id": "c3f0c003-0000-4000-8000-000000000014",
+      "name": "Post Text Only",
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        1800,
+        20
+      ],
+      "onError": "continueErrorOutput",
+      "notes": "Sadece Metin Paylaş",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Paylasimlar",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Pick Due Post').first().json.row_number }}",
+            "status": "paylaşıldı",
+            "post_url": "={{ 'https://www.linkedin.com/feed/update/' + $json.urn + '/' }}",
+            "posted_at": "={{ $now.toFormat('yyyy-MM-dd HH:mm') }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "publish_at",
+              "displayName": "publish_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "text",
+              "displayName": "text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "image_url",
+              "displayName": "image_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "post_url",
+              "displayName": "post_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "posted_at",
+              "displayName": "posted_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "note",
+              "displayName": "note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c3f0c003-0000-4000-8000-000000000015",
+      "name": "Mark Posted",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2080,
+        -160
+      ],
+      "notes": "Paylaşıldı Yap",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "=✅ LinkedIn'de yayında / Live on LinkedIn\n\n🕘 {{ $('Pick Due Post').first().json.publish_at }}\n🔗 https://www.linkedin.com/feed/update/{{ ($('Post with Image').isExecuted ? $('Post with Image') : $('Post Text Only')).first().json.urn }}/",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "c3f0c003-0000-4000-8000-000000000016",
+      "name": "Posted Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2300,
+        -160
+      ],
+      "notes": "Paylaşıldı Bildirimi",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "=❌ LinkedIn paylaşımı başarısız / LinkedIn post failed\n\n🕘 {{ $('Pick Due Post').first().json.publish_at }}\nHata / Error: {{ $json.error?.message ?? $json.error ?? 'unknown' }}\n\nDüzeltip durumu tekrar \"bekliyor\" yaparsan yeniden dener.\nFix it and set the status back to \"bekliyor\" to retry.",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "c3f0c003-0000-4000-8000-000000000017",
+      "name": "Post Failed Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2080,
+        160
+      ],
+      "notes": "Hata Uyarısı",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Paylasimlar",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Pick Due Post').first().json.row_number }}",
+            "status": "hata",
+            "note": "LinkedIn paylaşımı başarısız, ayrıntı Telegram mesajında / LinkedIn post failed, see Telegram"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "publish_at",
+              "displayName": "publish_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "text",
+              "displayName": "text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "image_url",
+              "displayName": "image_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "post_url",
+              "displayName": "post_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "posted_at",
+              "displayName": "posted_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "note",
+              "displayName": "note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c3f0c003-0000-4000-8000-000000000018",
+      "name": "Mark Failed",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2300,
+        160
+      ],
+      "notes": "Hata Olarak İşaretle",
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "Every 15 Minutes": {
+      "main": [
+        [
+          {
+            "node": "Get Waiting Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Waiting Posts": {
+      "main": [
+        [
+          {
+            "node": "Pick Due Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick Due Post": {
+      "main": [
+        [
+          {
+            "node": "Mark Awaiting Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Awaiting Approval": {
+      "main": [
+        [
+          {
+            "node": "Ask for Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask for Approval": {
+      "main": [
+        [
+          {
+            "node": "Approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved?": {
+      "main": [
+        [
+          {
+            "node": "Has Image?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark Skipped",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Image?": {
+      "main": [
+        [
+          {
+            "node": "Download Image",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Post Text Only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Image": {
+      "main": [
+        [
+          {
+            "node": "Post with Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post with Image": {
+      "main": [
+        [
+          {
+            "node": "Mark Posted",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Post Failed Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post Text Only": {
+      "main": [
+        [
+          {
+            "node": "Mark Posted",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Post Failed Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Posted": {
+      "main": [
+        [
+          {
+            "node": "Posted Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post Failed Alert": {
+      "main": [
+        [
+          {
+            "node": "Mark Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Istanbul"
+  },
+  "pinData": {},
+  "active": false,
+  "tags": []
+}

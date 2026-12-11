@@ -1,0 +1,99 @@
+publish_at,text,image_url,status,post_url,posted_at,note
+2026-12-15 09:00,"Ayda 200 fatura × 2 dakika = yaklaşık 7 saat elle veri girişi.
+Bu işi artık bir n8n akışı yapıyor: e-posta gelir, birkaç dakika içinde tabloda olur. 🧾⚡
+
+Ne yapıyor?
+▪️ Gmail'e düşen PDF faturayı yakalıyor, metnini okuyor
+▪️ Yapay zekâ fatura no, tarih, satıcı, VKN, KDV ve toplamı JSON olarak çıkarıyor
+▪️ PDF'i Drive'a arşivliyor, satırı Google Sheets'e ekliyor
+▪️ Ara toplam + KDV ≠ toplam ise Telegram'dan ""buna bir bak"" diyor
+
+En sevdiğim kısım son madde: yapay zekâya körü körüne güvenmiyor, kendi çıktısını kontrol ediyor. Şüpheli olanı insana bırakıyor.
+
+Akış açık kaynak. JSON'u içe aktar, 5 credential bağla, çalışsın.
+
+---
+
+200 invoices a month × 2 minutes each = ~7 hours of manual data entry.
+An n8n workflow does it now: the email arrives, and minutes later it's in the spreadsheet. 🧾⚡
+
+What it does:
+▪️ Catches PDF invoices in Gmail and reads the text
+▪️ AI extracts invoice no., date, seller, tax ID, VAT and total as JSON
+▪️ Archives the PDF to Drive and appends a row to Google Sheets
+▪️ If subtotal + VAT ≠ total, it pings Telegram: ""check this one""
+
+My favorite part is the last one: it doesn't blindly trust the AI. It checks its own output and hands the doubtful ones to a human.
+
+It's open source. Import the JSON, connect 5 credentials, done.
+
+🛠 Tech Stack & Nodes
+n8n · Gmail Trigger · Code (JS) · Extract from File · Information Extractor (LangChain) · OpenAI Chat Model · Google Drive · Merge · Google Sheets · IF · Telegram
+
+🔗 Repo: https://github.com/brkyyrr/n8n-workflows-collection/tree/main/01-akilli-fatura-ayristirici
+
+#n8n #automation #otomasyon #AI #yapayzeka #nocode #muhasebe #accounting",https://raw.githubusercontent.com/brkyyrr/n8n-workflows-collection/main/01-akilli-fatura-ayristirici/preview.png,bekliyor,,,
+2026-12-17 09:00,"Her gün bir Reels/Shorts videosu = haftada ~4 saat senaryo, montaj ve yükleme.
+Şimdi tabloya bir satır yazıyorum, Telegram'da ""Paylaş""a basıyorum. Gerisini n8n yapıyor. 🎬⚡
+
+Ne yapıyor?
+▪️ Google Sheets'teki fikri alıp yapay zekâyla 15 saniyelik senaryo yazıyor
+▪️ Pexels'ten konuya uygun dikey arka plan buluyor, Creatomate ile videoyu üretiyor
+▪️ Yayından önce Telegram'dan onayımı istiyor ✅ / ❌
+▪️ Onaylarsam YouTube Shorts + Instagram Reels'e yüklüyor, linkleri tabloya yazıyor
+
+Bence en önemli kısım onay adımı. Yapay zekâ senin adınla konuşuyorsa son söz sende olmalı.
+
+Akış açık kaynak ve hiç n8n kullanmamış biri için adım adım anlatıldı: Instagram token'ından YouTube ""private"" kilidine kadar.
+
+---
+
+One Reel/Short a day = ~4 hours a week of scripting, editing and uploading.
+Now I type one row into a sheet and tap ""Publish"" in Telegram. n8n does the rest. 🎬⚡
+
+What it does:
+▪️ Takes an idea from Google Sheets and writes a 15-second script with AI
+▪️ Finds a matching vertical background on Pexels and renders the video with Creatomate
+▪️ Asks for my approval in Telegram before posting ✅ / ❌
+▪️ If I approve, uploads to YouTube Shorts + Instagram Reels and writes the links back to the sheet
+
+The approval step matters most to me. If AI speaks in your name, you should have the final say.
+
+It's open source and explained step by step for someone who has never used n8n, from the Instagram token to YouTube's ""private"" lock.
+
+🛠 Tech Stack & Nodes
+n8n · Schedule Trigger · Google Sheets · Basic LLM Chain + Structured Output Parser · OpenAI · HTTP Request (Pexels, Creatomate) · Code · Wait + Switch (polling) · Telegram Send & Wait · YouTube · Facebook Graph API (Instagram Reels) · Merge
+
+🔗 Repo: https://github.com/brkyyrr/n8n-workflows-collection/tree/main/02-otomatik-video-fabrikasi
+
+#n8n #automation #otomasyon #AI #yapayzeka #contentcreation #reels #youtubeshorts #nocode",https://raw.githubusercontent.com/brkyyrr/n8n-workflows-collection/main/02-otomatik-video-fabrikasi/preview.png,bekliyor,,,
+2026-12-22 09:00,"Bu gönderiyi ben paylaşmadım. n8n paylaştı. 🤖
+Ama ""Paylaş"" tuşuna yine ben bastım, Telegram'dan.
+
+Nasıl çalışıyor?
+▪️ Gönderilerimi bir Google Sheets tablosuna tarih ve saatle yazıyorum
+▪️ Zamanı gelince n8n metni ve görseli Telegram'dan bana gösteriyor
+▪️ ✅ dersem LinkedIn'de paylaşıyor, ❌ dersem atlıyor
+▪️ Gönderi linki ve saati tabloya kendiliğinden işleniyor
+
+Haftalık içerik planını pazar akşamı 20 dakikada hazırlayıp gerisini unutuyorum. Onay adımı sayesinde yanlış saatte yanlış gönderi çıkma riski de yok.
+
+---
+
+I didn't post this. n8n did. 🤖
+But I still tapped ""Post"" myself, in Telegram.
+
+How it works:
+▪️ I write my posts into a Google Sheet with a date and time
+▪️ When it's time, n8n shows me the text and image in Telegram
+▪️ ✅ posts it on LinkedIn, ❌ skips it
+▪️ The post link and time are written back to the sheet automatically
+
+I plan the week's content in 20 minutes on Sunday evening and forget about it. The approval step means no wrong post at the wrong time.
+
+🛠 Tech Stack & Nodes
+n8n · Schedule Trigger · Google Sheets · Code (Luxon) · Telegram Send & Wait · IF · HTTP Request · LinkedIn · Error Output
+
+🔗 Repo: https://github.com/brkyyrr/n8n-workflows-collection/tree/main/03-linkedin-paylasim-planlayici
+
+#n8n #automation #otomasyon #linkedin #contentmarketing #nocode #içerikplanı",https://raw.githubusercontent.com/brkyyrr/n8n-workflows-collection/main/03-linkedin-paylasim-planlayici/preview.png,bekliyor,,,
