@@ -2,7 +2,7 @@
 
 [🇹🇷 Türkçe](../tr/instagram-baglantisi.md) · 🇬🇧 English
 
-For n8n to post Reels to Instagram on your behalf, we'll get an **access token** from Meta (Facebook's company). There are many steps but none of them is hard. Time: about 30 minutes. You do it once; done right, the token never expires.
+For n8n to post Reels to Instagram on your behalf, we'll get an **access token** from Meta (Facebook's company). It may look like a lot of steps, but none of them is hard, I promise. Time: about 30 minutes. You do it once; done right, the token never expires.
 
 ---
 

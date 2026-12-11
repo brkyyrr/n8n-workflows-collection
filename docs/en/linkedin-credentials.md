@@ -63,7 +63,7 @@ Renewing takes a minute:
 1. In n8n, go to **Overview → Credentials** in the left menu and open the LinkedIn credential.
 2. Click **Reconnect** (or **Connect my account**), click **Allow** on LinkedIn, then **Save**.
 
-> Put a reminder in your calendar for 55 days from today: "Renew LinkedIn connection".
+> I'd suggest putting a reminder in your calendar for 55 days from the day you connect: "Renew LinkedIn connection".
 
 ---
 

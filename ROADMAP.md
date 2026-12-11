@@ -1,9 +1,10 @@
 # Yol Haritası / Roadmap
 
-Her akış aynı paketle çıkar: `workflow.json` + `preview.png` + TR/EN README + LinkedIn metni + 25 saniyelik video.
-Every workflow ships as the same bundle: `workflow.json` + `preview.png` + TR/EN README + LinkedIn post + 25-second video.
+Burada neyi bitirdiğimi, neyin sırada olduğunu ve repoyu nasıl büyütmeyi planladığımı yazıyorum. Her akışı aynı paketle yayınlıyorum: `workflow.json`, `preview.png`, Türkçe ve İngilizce README, bir LinkedIn gönderisi ve 25 saniyelik kısa bir video.
 
-## Şu anki durum / Current status — 2026-12
+Here I keep track of what I've finished, what's next and how I plan to grow the repo. I publish every workflow as the same bundle: `workflow.json`, `preview.png`, a Turkish and an English README, a LinkedIn post and a 25-second video.
+
+## Nerede kaldım? / Where things stand — 2026-12
 
 | Parça / Part | Durum / Status |
 |---|---|
@@ -18,13 +19,13 @@ Every workflow ships as the same bundle: `workflow.json` + `preview.png` + TR/EN
 | 03 · LinkedIn Paylaşım Planlayıcı: JSON, README TR/EN, preview, LinkedIn rehberi, örnek tablo / LinkedIn guide, sample sheet | ✅ |
 | 03 · n8n'de test ve ilk gerçek paylaşım (01 tanıtım gönderisi) / test in n8n and first real post | ⏳ |
 | `LICENSE` dosyası / file (MIT) | ✅ |
-| GitHub.a yayın / publish to GitHub | ✅ |
+| GitHub'a yayın / publish to GitHub | ✅ |
 
 ## Faz 1 · İlk akışlar / First workflows
 
-Sıralama: en çok istenenler önce. 02 (video) topluluktan gelen talep üzerine öne alındı.
-Order: most-requested first. 02 (video) was moved up after community requests.
-03 (LinkedIn) eklendi: bu repodaki gönderiler artık bu akışla paylaşılıyor. / 03 (LinkedIn) added: this repo's own posts are now shared with it.
+Sırayı en çok istenenlere göre belirliyorum. Videoyla ilgili çok soru geldiği için 02'yi öne aldım. 03'ü de kendi ihtiyacımdan yaptım: bu repodaki gönderileri artık LinkedIn'de onunla paylaşıyorum.
+
+I order them by what people ask for most. I moved 02 (video) up because I got a lot of questions about it. 03 came from my own need: I now share this repo's LinkedIn posts with it.
 
 | # | Akış / Workflow | Kısaca / In short | Ana düğümler / Key nodes |
 |---|---|---|---|
@@ -38,10 +39,12 @@ Order: most-requested first. 02 (video) was moved up after community requests.
 | 08 | Belgelerinle Konuşan Telegram Asistanı / Telegram Doc Assistant | Drive'daki dokümanlara soru-cevap (RAG) / Q&A over your Drive docs (RAG) | Telegram Trigger, AI Agent, Vector Store, Drive |
 | 09 | e-Fatura XML Okuyucu / e-Invoice XML Reader | 01'in yapay zekâsız kardeşi: UBL XML'i doğrudan okur / AI-free sibling of 01: reads UBL XML directly | Gmail, Extract from File (XML), Sheets |
 
-Tempo önerisi: haftada bir akış. Salı yayın, perşembe kısa video, ayın sonunda bir "ayın akışları" özeti.
-Suggested pace: one workflow a week. Publish on Tuesday, short video on Thursday, a monthly roundup at the end of the month.
+Hedefim haftada bir akış: salı yayın, perşembe kısa video, ay sonunda da o ayın akışlarını toplayan bir özet.
+My goal is one workflow a week: publish on Tuesday, a short video on Thursday, and a roundup of the month's workflows at the end of each month.
 
 ## Faz 2 · Kalite / Quality
+
+Akışlar çoğaldıkça hataları elle yakalamak zorlaşacak. Bu yüzden şunları eklemek istiyorum: / As the workflows pile up, catching mistakes by hand gets harder, so I want to add:
 
 - [ ] `tools/check.mjs`: her `workflow.json` için geçerli JSON, `credentials` bloğu yok, `YOUR_...` dışında ID yok, bağlantılar var olan düğümlere gidiyor / for every `workflow.json`: valid JSON, no `credentials` block, no IDs other than `YOUR_...`, every connection points to an existing node
 - [ ] GitHub Actions: her push'ta `check.mjs` çalışır, `preview.png` güncel değilse uyarır / runs `check.mjs` on every push, warns when `preview.png` is stale
@@ -50,12 +53,16 @@ Suggested pace: one workflow a week. Publish on Tuesday, short video on Thursday
 
 ## Faz 3 · Topluluk / Community
 
+Repo büyüdükçe sizin katkılarınızı da kolayca alabilmek istiyorum: / As the repo grows, I want to make it easy for you to contribute too:
+
 - [ ] `CONTRIBUTING.md` (TR/EN) ve issue şablonları: "akış önerisi", "hata bildirimi" / and issue templates: "workflow idea", "bug report"
 - [ ] Olgunlaşan akışları n8n'in resmî şablon galerisine göndermek / submit mature workflows to n8n's official template gallery
 - [ ] 02 için ek: seslendirme (OpenAI/ElevenLabs TTS), altyazı, TikTok/LinkedIn için çoklu platform servisi / extras for 02: voice-over, captions, multi-platform service for TikTok/LinkedIn
 - [ ] Türkiye'ye özgü akışlar: GİB e-Fatura, e-Arşiv, TCMB döviz kuru / Turkey-specific workflows: GİB e-Invoice, e-Archive, central bank FX rates
 
 ## Akış ekleme kontrol listesi / Adding a workflow checklist
+
+Yeni bir akış eklerken kendime hatırlatmak için tuttuğum liste. Kendi akışınızı göndermek isterseniz siz de bunu izleyebilirsiniz. / The list I keep to remind myself when adding a workflow. If you want to send your own, you can follow it too.
 
 1. `NN-kisa-ad/` klasörünü aç; `workflow.json`'u n8n'den dışa aktar / create `NN-short-name/`, export `workflow.json` from n8n
 2. Workflow adını `NN - English Name (Türkçe Ad)` biçiminde ver; önizleme başlığı buradan TR/EN olarak bölünür / name the workflow `NN - English Name (Türkçe Ad)`; the preview header splits TR/EN from it

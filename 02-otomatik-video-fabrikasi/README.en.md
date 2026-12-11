@@ -2,7 +2,7 @@
 
 [🇹🇷 Türkçe](README.md) · 🇬🇧 English
 
-You write video ideas into a Google Sheet. Every morning the workflow takes the next one: AI writes a 15-second script, a matching background clip is found, a vertical (9:16) video is rendered, and Telegram **asks you**. If you tap "Publish", the video goes up on **YouTube Shorts** and **Instagram Reels**, and the links are written back to the sheet.
+A lot of people want to post short videos regularly but don't have the time, so I built this workflow for exactly that. You write video ideas into a Google Sheet. Every morning the workflow takes the next one: AI writes a 15-second script, a matching background clip is found, a vertical (9:16) video is rendered, and Telegram **asks you**. If you tap "Publish", the video goes up on **YouTube Shorts** and **Instagram Reels**, and the links are written back to the sheet.
 
 ![Workflow preview](preview.png)
 
@@ -14,11 +14,11 @@ You write video ideas into a Google Sheet. Every morning the workflow takes the 
 | Uploading the video to YouTube and Instagram separately | Tapping one button in Telegram |
 | Keeping track of what was published where | The sheet updates itself: status, links, date |
 
-> **Why is there an approval step?** AI sometimes writes an odd sentence or picks an unrelated background. Since it posts on your account, under your name, you get the final say. You can remove the step later if you want (see Customizing).
+> **Why did I add an approval step?** AI sometimes writes an odd sentence or picks an unrelated background. Since it posts on your account, under your name, I wanted you to have the final say. You can remove the step later if you want (see Customizing).
 
 ## Before you start
 
-> **New to n8n?** Read the [Getting Started from Zero guide](../docs/en/getting-started.md) first. It takes 20 minutes; then come back here.
+> **New to n8n?** I'd suggest reading the [Getting Started from Zero guide](../docs/en/getting-started.md) first. It takes about 20 minutes; then come back here.
 
 This workflow connects to more services than 01. Setup can take **1–2 hours** the first time; the Instagram connection is the longest part. Take your time: every step is spelled out below.
 
@@ -178,15 +178,15 @@ There are 7 connections. You don't have to do them all at once: connecting 1–5
 - **Instagram token lifetime:** if you skip the "never-expiring Page token" step in the Instagram guide, the connection drops after 60 days.
 - **Creatomate links last 30 days.** The `video_url` in the sheet stops working after a month. The YouTube copy is permanent; you can also add a Drive upload (see Customizing).
 - **Pexels credit:** Pexels clips are free. The workflow credits the creator under the video and in the caption, which Pexels asks for.
-- **Why no TikTok or LinkedIn?** TikTok's video-posting API requires an app review, and n8n's LinkedIn node doesn't support video posts right now. If you want both, multi-platform posting services (such as Upload-Post, Blotato or Ayrshare) can be connected with an HTTP Request node. They're paid third-party services and haven't been tested in this repo.
+- **Why no TikTok or LinkedIn?** TikTok's video-posting API requires an app review, and n8n's LinkedIn node doesn't support video posts right now. If you want both, multi-platform posting services (such as Upload-Post, Blotato or Ayrshare) can be connected with an HTTP Request node. They're paid third-party services and I haven't tested them yet.
 
 ## Customizing
 
-- **Remove the approval step:** connect `Render Status`'s `ready` output straight to `Download Video` and `Create Instagram Reel`, and delete `Ask for Approval` and `Approved?`. Not recommended at first: approve videos for the first few weeks until you trust the quality.
+- **Remove the approval step:** connect `Render Status`'s `ready` output straight to `Download Video` and `Create Instagram Reel`, and delete `Ask for Approval` and `Approved?`. I don't recommend it at first: approve videos for the first few weeks until you trust the quality.
 - **Change the time:** edit **Trigger at Hour** in `Every Day at 10:00`. Add a second rule for two videos a day.
 - **Video look:** in the `Build Video Plan` code, play with `font_size`, `background_color` (the box behind the text), `fill_color` (used when no background clip is found) and `secondsFor` (scene length).
 - **Add music:** add `{ type: 'audio', track: 4, source: 'https://...mp3', duration: total, volume: '30%', audio_fade_out: 2 }` to the `elements` list. Use royalty-free music.
-- **Voice-over:** turning the script into speech with OpenAI or ElevenLabs and adding it as `audio` is possible; it will come as a separate workflow.
+- **Voice-over:** turning the script into speech with OpenAI or ElevenLabs and adding it as `audio` is possible; I plan to share it as a separate workflow.
 - **Another model:** swap `OpenAI Chat Model` for an Anthropic, Gemini or Ollama chat model.
 
 ## Troubleshooting

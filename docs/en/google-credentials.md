@@ -2,7 +2,7 @@
 
 [🇹🇷 Türkçe](../tr/google-baglantisi.md) · 🇬🇧 English
 
-For n8n to read your Gmail, put files in Drive and write to Sheets, Google needs to give it permission. This is where beginners get stuck most, so every click is written out. Time: about 15 minutes. You do this once and reuse it for every Google workflow in this repo.
+For n8n to read your Gmail, put files in Drive and write to Sheets, Google needs to give it permission. This is where beginners get stuck most, so I've written out every click. Time: about 15 minutes. You do this once and reuse it for every Google workflow in this repo.
 
 > **On n8n Cloud** you can skip most of this page. In the credential window, click **Sign in with Google**, choose your account and allow access. Done. The steps below are for people running n8n on their own computer or server.
 

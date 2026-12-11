@@ -2,7 +2,7 @@
 
 [🇹🇷 Türkçe](../tr/baslangic.md) · 🇬🇧 English
 
-This guide is for someone who has never opened n8n. By the end you'll have n8n running and be able to import and run any workflow from this repo. Time: about 20 minutes.
+I wrote this guide for someone who has never opened n8n. By the end you'll have n8n running and be able to import and run any workflow from this repo. Time: about 20 minutes.
 
 ---
 
@@ -119,7 +119,7 @@ For the services used most often:
 | Google connection breaks after a week | Your Google app is in "Testing" mode. See "The 7-day problem" in that guide. |
 | The workflow never triggers | It isn't **Active**, or the trigger condition (label, search) doesn't match. |
 
-If you get stuck, open an **Issue** in this repo: describe what you tried and add a screenshot of the error (with passwords and keys blacked out).
+If you get stuck, open an **Issue** in this repo and I'll help as best I can: describe what you tried and add a screenshot of the error (with passwords and keys blacked out).
 
 ---
 

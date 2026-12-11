@@ -2,7 +2,7 @@
 
 [🇹🇷 Türkçe](README.md) · 🇬🇧 English
 
-When a PDF invoice lands in Gmail, this workflow uses AI to extract the invoice number, date, seller, tax ID, VAT and total. It archives the PDF to Google Drive and appends a row to Google Sheets. If the amounts don't add up or a required field is missing, it alerts you on Telegram.
+Opening every invoice and typing it into a spreadsheet is boring and error-prone, so I built this workflow to do it. When a PDF invoice lands in Gmail, it uses AI to extract the invoice number, date, seller, tax ID, VAT and total. It archives the PDF to Google Drive and appends a row to Google Sheets. If the amounts don't add up or a required field is missing, it alerts you on Telegram.
 
 ![Workflow preview](preview.png)
 
@@ -16,7 +16,7 @@ When a PDF invoice lands in Gmail, this workflow uses AI to extract the invoice 
 
 ## Before you start
 
-> **New to n8n?** Read the [Getting Started from Zero guide](../docs/en/getting-started.md) first: it covers installing n8n, the key ideas and importing a workflow. It takes 20 minutes; then come back here.
+> **New to n8n?** I'd suggest reading the [Getting Started from Zero guide](../docs/en/getting-started.md) first. I cover installing n8n, the key ideas and importing a workflow there. It takes about 20 minutes; then come back here.
 
 What you need:
 - A running n8n (n8n Cloud or on your own computer)

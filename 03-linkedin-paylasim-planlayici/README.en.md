@@ -2,7 +2,7 @@
 
 [🇹🇷 Türkçe](README.md) · 🇬🇧 English
 
-You write your LinkedIn posts into a Google Sheet with a date and time. When it's time, the workflow shows you the post in Telegram. If you tap **✅ Post**, it publishes on LinkedIn as you and writes the post link back to the sheet.
+I built this one for myself first: I share this repo's LinkedIn posts with it. You write your posts into a Google Sheet with a date and time. When it's time, the workflow shows you the post in Telegram. If you tap **✅ Post**, it publishes on LinkedIn as you and writes the post link back to the sheet.
 
 ![Workflow preview](preview.png)
 
@@ -14,13 +14,13 @@ You write your LinkedIn posts into a Google Sheet with a date and time. When it'
 | Keeping track of what was posted when | The sheet updates itself: status, link, time |
 | No last-minute check on a scheduled post | Every post reaches your phone before it goes out |
 
-> **Why is there an approval step?** The post goes out under your name. A news story, a crisis, or simply changing your mind can make a scheduled post wrong on the day. You always have the final say.
+> **Why did I add an approval step?** The post goes out under your name. A news story, a crisis, or simply changing your mind can make a scheduled post wrong on the day. I wanted you to always have the final say.
 
-**Ready-made sample:** [`ornek-paylasimlar.csv`](ornek-paylasimlar.csv) in this folder has three posts, with images, introducing workflows 01, 02 and 03 from this repo. Import it into a sheet and try it right away.
+**Ready-made sample:** In [`ornek-paylasimlar.csv`](ornek-paylasimlar.csv) in this folder I've put three posts, with images, introducing workflows 01, 02 and 03 from this repo. Import it into a sheet and try it right away.
 
 ## Before you start
 
-> **New to n8n?** Read the [Getting Started from Zero guide](../docs/en/getting-started.md) first. It takes 20 minutes; then come back here.
+> **New to n8n?** I'd suggest reading the [Getting Started from Zero guide](../docs/en/getting-started.md) first. It takes about 20 minutes; then come back here.
 
 What you need:
 
@@ -36,7 +36,7 @@ Setup time: about 45 minutes the first time. The LinkedIn connection is the long
 > ⚠️ **Important: approval buttons and localhost**
 > The "✅ Post" button in Telegram opens a link to your n8n's internet address. If n8n only runs on your own computer (`localhost`), that link won't open from your phone. Use n8n Cloud or a server, or tap the button in Telegram Desktop on the same computer.
 
-> ⚠️ **The LinkedIn connection must be renewed every 60 days.** LinkedIn gives personal apps a token that lasts 60 days and doesn't renew it automatically. Put a reminder in your calendar for 55 days from now: "Renew LinkedIn connection". How to renew is in the [LinkedIn guide](../docs/en/linkedin-credentials.md#renewing-every-60-days).
+> ⚠️ **The LinkedIn connection must be renewed every 60 days.** LinkedIn gives personal apps a token that lasts 60 days and doesn't renew it automatically. I'd suggest putting a reminder in your calendar for 55 days from the day you connect: "Renew LinkedIn connection". I explain how to renew in the [LinkedIn guide](../docs/en/linkedin-credentials.md#renewing-every-60-days).
 
 ## In plain words: what the workflow does, step by step
 
@@ -77,7 +77,7 @@ Every 15 min ─► Get waiting posts ─► Pick due post ─► Mark awaiting 
 | Post Failed Alert → Mark Failed | `telegram`, `googleSheets` | Reports the error and sets the row to `hata` |
 | Mark Skipped | `googleSheets` | Sets the row to `reddedildi` if you tap Skip |
 
-The workflow's time zone is set to **Europe/Istanbul**. If you live elsewhere: in the workflow, **⋯ → Settings → Timezone**.
+I set the workflow's time zone to **Europe/Istanbul**. If you live elsewhere: in the workflow, **⋯ → Settings → Timezone**.
 
 ## Setup
 
@@ -144,17 +144,17 @@ publish_at	text	image_url	status	post_url	posted_at	note
 
 ## Good to know
 
-- **No link in the first comment.** n8n's LinkedIn node can't write comments. Put the link inside the post text (as in the sample sheet), or add the comment by hand after the post goes out.
+- **No link in the first comment.** n8n's LinkedIn node can't write comments. Put the link inside the post text (as I did in the sample sheet), or add the comment by hand after the post goes out.
 - **No video.** The LinkedIn node can post text, images and article links; it doesn't support video right now.
 - **Posting as a company page** isn't part of this workflow. LinkedIn requires extra access (Community Management API) with an approval process.
 - **Timing:** since the workflow checks every 15 minutes and then waits for your approval, a post planned for 09:00 goes out between 09:00 and the moment you tap ✅.
 
 ## Customizing
 
-- **Post without approval:** connect `Mark Awaiting Approval` straight to `Has Image?` and delete `Ask for Approval` and `Approved?`. Not recommended.
+- **Post without approval:** connect `Mark Awaiting Approval` straight to `Has Image?` and delete `Ask for Approval` and `Approved?`. I don't recommend it.
 - **Check more often:** lower the interval in `Every 15 Minutes` to 5 minutes.
 - **Connections only:** set **Additional Fields → Visibility** to `Connections` in the LinkedIn nodes.
-- **AI-written text:** writing only a topic in the sheet and having an LLM node write the text is possible (as in 02). It will come as a separate workflow.
+- **AI-written text:** writing only a topic in the sheet and having an LLM node write the text is possible (as in 02). I'm thinking of adding it as a separate workflow.
 
 ## Troubleshooting
 
