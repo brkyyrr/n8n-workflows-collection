@@ -2,7 +2,7 @@
 
 [🇹🇷 Türkçe](README.md) · 🇬🇧 English
 
-I built this one for myself first: I share this repo's LinkedIn posts with it. You write your posts into a Google Sheet with a date and time. When it's time, the workflow shows you the post in Telegram. If you tap **✅ Post**, it publishes on LinkedIn as you and writes the post link back to the sheet.
+I built this workflow for people who want to plan their LinkedIn posts ahead and still have the final say. You write your posts into a Google Sheet with a date and time. When it's time, the workflow shows you the post in Telegram. If you tap **✅ Post**, it publishes on LinkedIn as you and writes the post link back to the sheet.
 
 ![Workflow preview](preview.png)
 

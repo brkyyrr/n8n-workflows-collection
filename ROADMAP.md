@@ -23,7 +23,7 @@ Here I keep track of what I've finished, what's next and how I plan to grow the 
 
 ## Faz 1 · İlk akışlar / First workflows
 
-Sırayı en çok istenenlere göre belirliyorum. Videoyla ilgili çok soru geldiği için 02'yi öne aldım. 03'ü de kendi ihtiyacımdan yaptım: bu repodaki gönderileri artık LinkedIn'de onunla paylaşıyorum.
+Sırayı en çok istenenlere göre belirliyorum. Videoyla ilgili çok soru geldiği için 02'yi öne aldım. 03'ü de gönderilerini önceden planlamak isteyenler için ekledim.
 
 I order them by what people ask for most. I moved 02 (video) up because I got a lot of questions about it. 03 came from my own need: I now share this repo's LinkedIn posts with it.
 

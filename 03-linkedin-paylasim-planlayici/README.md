@@ -2,7 +2,7 @@
 
 🇹🇷 Türkçe · [🇬🇧 English](README.en.md)
 
-Bu akışı önce kendim için yaptım: bu repodaki gönderileri LinkedIn'de onunla paylaşıyorum. Siz gönderilerinizi bir Google Sheets tablosuna tarih ve saatiyle yazıyorsunuz. Zamanı gelince akış gönderiyi Telegram'dan size gösteriyor. **✅ Paylaş** derseniz LinkedIn'de sizin adınıza paylaşıyor ve gönderinin linkini tabloya yazıyor.
+Bu akışı, LinkedIn gönderilerini önceden planlayıp son sözü yine de kendisi söylemek isteyenler için hazırladım. Siz gönderilerinizi bir Google Sheets tablosuna tarih ve saatiyle yazıyorsunuz. Zamanı gelince akış gönderiyi Telegram'dan size gösteriyor. **✅ Paylaş** derseniz LinkedIn'de sizin adınıza paylaşıyor ve gönderinin linkini tabloya yazıyor.
 
 ![Akış önizlemesi](preview.png)
 
