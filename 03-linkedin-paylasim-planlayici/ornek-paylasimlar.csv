@@ -37,75 +37,89 @@ n8n · Gmail Trigger · Code (JS) · Extract from File · Information Extractor 
 🔗 Repo: https://github.com/brkyyrr/n8n-workflows-collection/tree/main/01-akilli-fatura-ayristirici
 
 #n8n #automation #otomasyon #AI #yapayzeka #nocode #muhasebe #accounting",https://raw.githubusercontent.com/brkyyrr/n8n-workflows-collection/main/01-akilli-fatura-ayristirici/kapak.png,bekliyor,,,
-2026-12-17 09:00,"Her gün bir Reels/Shorts videosu = haftada ~4 saat senaryo, montaj ve yükleme.
-Şimdi tabloya bir satır yazıyorum, Telegram'da ""Paylaş""a basıyorum. Gerisini n8n yapıyor. 🎬⚡
+2026-12-17 09:00,"Tabloya tek satır yazıyorsunuz: ""Kahve içmek için en doğru saat.""
+Birkaç dakika sonra telefonunuza hazır bir video geliyor. 🎬
 
-Ne yapıyor?
-▪️ Google Sheets'teki fikri alıp yapay zekâyla 15 saniyelik senaryo yazıyor
-▪️ Pexels'ten konuya uygun dikey arka plan buluyor, Creatomate ile videoyu üretiyor
-▪️ Yayından önce Telegram'dan onayımı istiyor ✅ / ❌
-▪️ Onaylarsam YouTube Shorts + Instagram Reels'e yüklüyor, linkleri tabloya yazıyor
+Peki arada ne oluyor?
 
-Bence en önemli kısım onay adımı. Yapay zekâ sizin adınıza konuşuyorsa son söz sizde olmalı.
+1️⃣ Yapay zekâ o tek satırdan yaklaşık 15 saniyelik bir senaryo yazıyor
+2️⃣ Konuya uygun, ücretsiz bir arka plan videosu bulunuyor
+3️⃣ Yazılarla görüntü birleşiyor, dikey bir video ortaya çıkıyor
+4️⃣ Telegram'dan size soruluyor: ✅ Paylaş / ❌ Vazgeç
 
-Akışı açık kaynak olarak paylaştım ve n8n'i hiç kullanmamış biri için adım adım anlattım: Instagram token'ından YouTube'un ""private"" kilidine kadar.
+Onaylarsanız YouTube Shorts ve Instagram Reels'e yükleniyor. Vazgeçerseniz hiçbir yere gitmiyor.
 
-Siz bu akışla hangi konuda video üretirdiniz?
+Bu adımları birbirine bağlayan aracın adı n8n. Kod yazmak yerine kutucukları ekrana diziyor, aralarına çizgi çekiyorsunuz. Her kutucuk tek bir iş yapıyor.
+
+Baştan söyleyeyim: ilk kurulum 1–2 saat sürebilir ve videoyu birleştiren servis ücretli. Ama hangi düğmeye basacağınıza kadar her adımı, n8n'i hiç açmamış birine anlatır gibi yazdım.
+
+Siz olsanız o tek satıra ne yazardınız?
 
 ---
 
-One Reel/Short a day = ~4 hours a week of scripting, editing and uploading.
-Now I type one row into a sheet and tap ""Publish"" in Telegram. n8n does the rest. 🎬⚡
+You type one line into a sheet: ""The best time to drink coffee.""
+A few minutes later, a finished video lands on your phone. 🎬
 
-What it does:
-▪️ Takes an idea from Google Sheets and writes a 15-second script with AI
-▪️ Finds a matching vertical background on Pexels and renders the video with Creatomate
-▪️ Asks for my approval in Telegram before posting ✅ / ❌
-▪️ If I approve, uploads to YouTube Shorts + Instagram Reels and writes the links back to the sheet
+So what happens in between?
 
-The approval step matters most to me. If AI speaks in your name, you should have the final say.
+1️⃣ AI turns that one line into a script of about 15 seconds
+2️⃣ A free background clip that fits the topic is found
+3️⃣ Text and footage are combined into a vertical video
+4️⃣ Telegram asks you: ✅ Publish / ❌ Skip
 
-I've shared it as open source and explained it step by step for someone who has never used n8n, from the Instagram token to YouTube's ""private"" lock.
+Approve it and it goes to YouTube Shorts and Instagram Reels. Skip it and it goes nowhere.
 
-What topic would you make videos about with it?
+The tool connecting these steps is called n8n. Instead of writing code, you place boxes on a screen and draw lines between them. Each box does one job.
+
+To be upfront: the first setup can take 1–2 hours, and the service that assembles the video is paid. But I wrote down every step, right down to which button to click, for someone who has never opened n8n.
+
+What would you type into that one line?
 
 🛠 Tech Stack & Nodes
-n8n · Schedule Trigger · Google Sheets · Basic LLM Chain + Structured Output Parser · OpenAI · HTTP Request (Pexels, Creatomate) · Code · Wait + Switch (polling) · Telegram Send & Wait · YouTube · Facebook Graph API (Instagram Reels) · Merge
+n8n · Google Sheets · OpenAI · Pexels · Creatomate · Telegram · YouTube · Instagram
 
 🔗 Repo: https://github.com/brkyyrr/n8n-workflows-collection/tree/main/02-otomatik-video-fabrikasi
 
-#n8n #automation #otomasyon #AI #yapayzeka #contentcreation #reels #youtubeshorts #nocode",https://raw.githubusercontent.com/brkyyrr/n8n-workflows-collection/main/02-otomatik-video-fabrikasi/kapak.png,bekliyor,,,
-2026-12-22 09:00,"Bu gönderiyi ben paylaşmadım. n8n paylaştı. 🤖
-Ama ""Paylaş"" tuşuna yine ben bastım, Telegram'dan.
+#n8n #otomasyon #automation #yapayzeka #nocode",https://raw.githubusercontent.com/brkyyrr/n8n-workflows-collection/main/02-otomatik-video-fabrikasi/kapak.png,bekliyor,,,
+2026-12-22 09:00,"""Otomasyon"" deyince aklınıza kod mu geliyor?
+Size üç kelimeyle bir otomasyon anlatayım: saat, soru, paylaşım. ⏰
 
-Nasıl çalışıyor?
-▪️ Gönderilerimi bir Google Sheets tablosuna tarih ve saatle yazıyorum
-▪️ Zamanı gelince n8n metni ve görseli Telegram'dan bana gösteriyor
-▪️ ✅ dersem LinkedIn'de paylaşıyor, ❌ dersem atlıyor
-▪️ Gönderi linki ve saati tabloya kendiliğinden işleniyor
+Diyelim salı sabahı 09:00'da LinkedIn'de bir gönderi paylaşmak istiyorsunuz ama o saatte toplantıdasınız.
 
-Haftalık içerik planını pazar akşamı 20 dakikada hazırlayıp gerisini unutuyorum. Onay adımı sayesinde yanlış saatte yanlış gönderi çıkma riski de yok.
+⏰ Saat: n8n 15 dakikada bir tablonuza bakıyor. ""Zamanı gelen gönderi var mı?""
+💬 Soru: Varsa metni Telegram'dan size gösteriyor. ✅ Paylaş / ❌ Vazgeç
+📣 Paylaşım: ✅ derseniz sizin adınıza paylaşıyor, linkini de tabloya yazıyor.
 
-Akışı ve hazır örnek tabloyu açık kaynak olarak paylaştım. Siz LinkedIn gönderilerinizi nasıl planlıyorsunuz?
+Hepsi bu. Otomasyonların çoğu aynı mantıkla çalışıyor: bir şey olunca, şunu yap.
+
+""LinkedIn'de zaten zamanlama var"" diyebilirsiniz, haklısınız. Buradaki fark, bütün planın tek tabloda durması ve gönderi çıkmadan hemen önce size son bir kez sorulması.
+
+n8n'i merak edip nereden başlayacağını bilemeyenler için bence güzel bir ilk örnek. Kurulum rehberini ve içi dolu örnek tabloyu repoya koydum.
+
+Siz ""bir şey olunca, şunu yap"" diyebilseniz ilk neyi otomatiğe bağlardınız?
 
 ---
 
-I didn't post this. n8n did. 🤖
-But I still tapped ""Post"" myself, in Telegram.
+Does ""automation"" make you think of code?
+Let me explain one in three words: clock, question, post. ⏰
 
-How it works:
-▪️ I write my posts into a Google Sheet with a date and time
-▪️ When it's time, n8n shows me the text and image in Telegram
-▪️ ✅ posts it on LinkedIn, ❌ skips it
-▪️ The post link and time are written back to the sheet automatically
+Say you want to post on LinkedIn on Tuesday at 09:00, but you'll be in a meeting.
 
-I plan the week's content in 20 minutes on Sunday evening and forget about it. The approval step means no wrong post at the wrong time.
+⏰ Clock: every 15 minutes, n8n checks your sheet. ""Is any post due?""
+💬 Question: if so, it shows you the text in Telegram. ✅ Post / ❌ Skip
+📣 Post: tap ✅ and it publishes as you, then writes the link back to the sheet.
 
-I've shared the workflow and a ready sample sheet as open source. How do you plan your LinkedIn posts?
+That's it. Most automations follow the same idea: when this happens, do that.
+
+""LinkedIn already has scheduling,"" you might say, and you'd be right. The difference here is that your whole plan lives in one sheet, and you get asked one last time right before a post goes out.
+
+If you're curious about n8n but don't know where to begin, I think this is a nice first example. The setup guide and a pre-filled sample sheet are in the repo.
+
+If you could say ""when this happens, do that"", what would you automate first?
 
 🛠 Tech Stack & Nodes
-n8n · Schedule Trigger · Google Sheets · Code (Luxon) · Telegram Send & Wait · IF · HTTP Request · LinkedIn · Error Output
+n8n · Google Sheets · Telegram · LinkedIn
 
 🔗 Repo: https://github.com/brkyyrr/n8n-workflows-collection/tree/main/03-linkedin-paylasim-planlayici
 
-#n8n #automation #otomasyon #linkedin #contentmarketing #nocode #içerikplanı",https://raw.githubusercontent.com/brkyyrr/n8n-workflows-collection/main/03-linkedin-paylasim-planlayici/kapak.png,bekliyor,,,
+#n8n #otomasyon #automation #linkedin #nocode",https://raw.githubusercontent.com/brkyyrr/n8n-workflows-collection/main/03-linkedin-paylasim-planlayici/kapak.png,bekliyor,,,
