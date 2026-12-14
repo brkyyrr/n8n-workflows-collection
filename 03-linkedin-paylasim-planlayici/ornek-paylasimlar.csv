@@ -37,7 +37,9 @@ n8n · Gmail Trigger · Code (JS) · Extract from File · Information Extractor 
 🔗 Repo: https://github.com/brkyyrr/n8n-workflows-collection/tree/main/01-akilli-fatura-ayristirici
 
 #n8n #automation #otomasyon #AI #yapayzeka #nocode #muhasebe #accounting",https://raw.githubusercontent.com/brkyyrr/n8n-workflows-collection/main/01-akilli-fatura-ayristirici/kapak.png,bekliyor,,,
-2026-12-17 09:00,"Tabloya tek satır yazıyorsunuz: ""Kahve içmek için en doğru saat.""
+2026-12-16 16:30,"🇹🇷 Türkçe
+
+Tabloya tek satır yazıyorsunuz: ""Kahve içmek için en doğru saat.""
 Birkaç dakika sonra telefonunuza hazır bir video geliyor. 🎬
 
 Peki arada ne oluyor?
@@ -53,9 +55,9 @@ Bu adımları birbirine bağlayan aracın adı n8n. Kod yazmak yerine kutucuklar
 
 Baştan söyleyeyim: ilk kurulum 1–2 saat sürebilir ve videoyu birleştiren servis ücretli. Ama hangi düğmeye basacağınıza kadar her adımı, n8n'i hiç açmamış birine anlatır gibi yazdım.
 
-Siz olsanız o tek satıra ne yazardınız?
-
 ---
+
+🇬🇧 English
 
 You type one line into a sheet: ""The best time to drink coffee.""
 A few minutes later, a finished video lands on your phone. 🎬
@@ -73,15 +75,12 @@ The tool connecting these steps is called n8n. Instead of writing code, you plac
 
 To be upfront: the first setup can take 1–2 hours, and the service that assembles the video is paid. But I wrote down every step, right down to which button to click, for someone who has never opened n8n.
 
-What would you type into that one line?
-
-🛠 Tech Stack & Nodes
-n8n · Google Sheets · OpenAI · Pexels · Creatomate · Telegram · YouTube · Instagram
-
 🔗 Repo: https://github.com/brkyyrr/n8n-workflows-collection/tree/main/02-otomatik-video-fabrikasi
 
 #n8n #otomasyon #automation #yapayzeka #nocode",https://raw.githubusercontent.com/brkyyrr/n8n-workflows-collection/main/02-otomatik-video-fabrikasi/kapak.png,bekliyor,,,
-2026-12-22 09:00,"""Otomasyon"" deyince aklınıza kod mu geliyor?
+2026-12-22 09:00,"🇹🇷 Türkçe
+
+""Otomasyon"" deyince aklınıza kod mu geliyor?
 Size üç kelimeyle bir otomasyon anlatayım: saat, soru, paylaşım. ⏰
 
 Diyelim salı sabahı 09:00'da LinkedIn'de bir gönderi paylaşmak istiyorsunuz ama o saatte toplantıdasınız.
@@ -96,9 +95,9 @@ Hepsi bu. Otomasyonların çoğu aynı mantıkla çalışıyor: bir şey olunca,
 
 n8n'i merak edip nereden başlayacağını bilemeyenler için bence güzel bir ilk örnek. Kurulum rehberini ve içi dolu örnek tabloyu repoya koydum.
 
-Siz ""bir şey olunca, şunu yap"" diyebilseniz ilk neyi otomatiğe bağlardınız?
-
 ---
+
+🇬🇧 English
 
 Does ""automation"" make you think of code?
 Let me explain one in three words: clock, question, post. ⏰
@@ -114,11 +113,6 @@ That's it. Most automations follow the same idea: when this happens, do that.
 ""LinkedIn already has scheduling,"" you might say, and you'd be right. The difference here is that your whole plan lives in one sheet, and you get asked one last time right before a post goes out.
 
 If you're curious about n8n but don't know where to begin, I think this is a nice first example. The setup guide and a pre-filled sample sheet are in the repo.
-
-If you could say ""when this happens, do that"", what would you automate first?
-
-🛠 Tech Stack & Nodes
-n8n · Google Sheets · Telegram · LinkedIn
 
 🔗 Repo: https://github.com/brkyyrr/n8n-workflows-collection/tree/main/03-linkedin-paylasim-planlayici
 
