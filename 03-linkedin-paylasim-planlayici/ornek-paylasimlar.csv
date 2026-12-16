@@ -79,8 +79,6 @@ To be upfront: the first setup can take 1–2 hours, and the service that assemb
 
 #n8n #otomasyon #automation #yapayzeka #nocode",https://raw.githubusercontent.com/brkyyrr/n8n-workflows-collection/main/02-otomatik-video-fabrikasi/kapak.png,bekliyor,,,
 2026-12-21 09:00,"⚙️ Otomasyonun üç parçası: tetikleyici, koşul, eylem
-⚙️ The three parts of automation: trigger, condition, action
-
 🇹🇷 Türkçe
 
 Hangi işi yaparsanız yapın, gününüzün bir kısmı aynı cümleyle geçiyor:
@@ -105,6 +103,7 @@ Akışı, kurulum rehberini ve içi dolu örnek tabloyu ücretsiz olarak repoya 
 
 ---
 
+⚙️ The three parts of automation: trigger, condition, action
 🇬🇧 English
 
 Whatever your job, part of your day runs on the same sentence:
