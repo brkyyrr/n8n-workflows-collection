@@ -78,42 +78,52 @@ To be upfront: the first setup can take 1–2 hours, and the service that assemb
 🔗 Repo: https://github.com/brkyyrr/n8n-workflows-collection/tree/main/02-otomatik-video-fabrikasi
 
 #n8n #otomasyon #automation #yapayzeka #nocode",https://raw.githubusercontent.com/brkyyrr/n8n-workflows-collection/main/02-otomatik-video-fabrikasi/kapak.png,bekliyor,,,
-2026-12-22 09:00,"🇹🇷 Türkçe
+2026-12-21 09:00,"🇹🇷 Türkçe
 
-""Otomasyon"" deyince aklınıza kod mu geliyor?
-Size üç kelimeyle bir otomasyon anlatayım: saat, soru, paylaşım. ⏰
+Hangi işi yaparsanız yapın, gününüzün bir kısmı aynı cümleyle geçiyor:
+""Şu olunca, şunu yapmam lazım."" ⏰
 
-Diyelim salı sabahı 09:00'da LinkedIn'de bir gönderi paylaşmak istiyorsunuz ama o saatte toplantıdasınız.
+▪️ Fatura gelince tabloya işlemek
+▪️ Form doldurulunca ekibe haber vermek
+▪️ Ayın son günü raporu göndermek
+▪️ Planladığınız saatte bir gönderiyi paylaşmak
 
-⏰ Saat: n8n 15 dakikada bir tablonuza bakıyor. ""Zamanı gelen gönderi var mı?""
-💬 Soru: Varsa metni Telegram'dan size gösteriyor. ✅ Paylaş / ❌ Vazgeç
-📣 Paylaşım: ✅ derseniz sizin adınıza paylaşıyor, linkini de tabloya yazıyor.
+Otomasyon, bu cümleyi bir araca devretmek demek. Bunun için kod bilmeniz gerekmiyor, üç parçayı tanımanız yetiyor:
 
-Hepsi bu. Otomasyonların çoğu aynı mantıkla çalışıyor: bir şey olunca, şunu yap.
+⏰ Tetikleyici: işi başlatan şey. Bir saat, gelen bir e-posta, doldurulan bir form.
+🔀 Koşul: ""eğer şu doğruysa"" kısmı.
+✅ Eylem: yapılacak iş. Kaydetmek, haber vermek, paylaşmak.
 
-""LinkedIn'de zaten zamanlama var"" diyebilirsiniz, haklısınız. Buradaki fark, bütün planın tek tabloda durması ve gönderi çıkmadan hemen önce size son bir kez sorulması.
+Bu üç parçayı somut olarak görebilmeniz için küçük bir n8n akışı hazırladım. Tabloya yazdığınız LinkedIn gönderisinin zamanı gelince Telegram'dan size soruyor, ✅ derseniz paylaşıyor. Saat tetikleyici, sizin cevabınız koşul, paylaşım da eylem.
 
-n8n'i merak edip nereden başlayacağını bilemeyenler için bence güzel bir ilk örnek. Kurulum rehberini ve içi dolu örnek tabloyu repoya koydum.
+İşinizde ""şu olunca şunu yaparım"" dediğiniz her an, otomatiğe bağlanabilecek bir aday. İlk adım, o anı bu üç parçaya ayırmak.
+
+Akışı, kurulum rehberini ve içi dolu örnek tabloyu ücretsiz olarak repoya koydum.
 
 ---
 
 🇬🇧 English
 
-Does ""automation"" make you think of code?
-Let me explain one in three words: clock, question, post. ⏰
+Whatever your job, part of your day runs on the same sentence:
+""When this happens, I need to do that."" ⏰
 
-Say you want to post on LinkedIn on Tuesday at 09:00, but you'll be in a meeting.
+▪️ Logging an invoice when it arrives
+▪️ Telling the team when a form is filled in
+▪️ Sending the report on the last day of the month
+▪️ Publishing a post at the time you planned
 
-⏰ Clock: every 15 minutes, n8n checks your sheet. ""Is any post due?""
-💬 Question: if so, it shows you the text in Telegram. ✅ Post / ❌ Skip
-📣 Post: tap ✅ and it publishes as you, then writes the link back to the sheet.
+Automation means handing that sentence over to a tool. You don't need to code. You only need to know three parts:
 
-That's it. Most automations follow the same idea: when this happens, do that.
+⏰ Trigger: what starts the work. A clock, an incoming email, a submitted form.
+🔀 Condition: the ""if this is true"" part.
+✅ Action: the work itself. Saving, notifying, publishing.
 
-""LinkedIn already has scheduling,"" you might say, and you'd be right. The difference here is that your whole plan lives in one sheet, and you get asked one last time right before a post goes out.
+To make these three parts concrete, I built a small n8n workflow. When a LinkedIn post you wrote into a sheet is due, it asks you in Telegram, and if you tap ✅ it publishes. The clock is the trigger, your answer is the condition, and the post is the action.
 
-If you're curious about n8n but don't know where to begin, I think this is a nice first example. The setup guide and a pre-filled sample sheet are in the repo.
+Every moment at work where you think ""when this happens, I do that"" is a candidate for automation. The first step is to split that moment into these three parts.
+
+The workflow, the setup guide and a pre-filled sample sheet are free in the repo.
 
 🔗 Repo: https://github.com/brkyyrr/n8n-workflows-collection/tree/main/03-linkedin-paylasim-planlayici
 
-#n8n #otomasyon #automation #linkedin #nocode",https://raw.githubusercontent.com/brkyyrr/n8n-workflows-collection/main/03-linkedin-paylasim-planlayici/kapak.png,bekliyor,,,
+#n8n #otomasyon #automation #verimlilik #nocode",https://raw.githubusercontent.com/brkyyrr/n8n-workflows-collection/main/03-linkedin-paylasim-planlayici/kapak.png,bekliyor,,,
