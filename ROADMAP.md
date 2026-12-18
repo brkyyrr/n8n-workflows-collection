@@ -20,6 +20,8 @@ Here I keep track of what I've finished, what's next and how I plan to grow the 
 | 03 · n8n'de test ve ilk gerçek paylaşım (01 tanıtım gönderisi) / test in n8n and first real post | ⏳ |
 | 04 · Sabah E-posta Özeti: JSON, README TR/EN, preview, kapak / cover | ✅ |
 | 04 · n8n'de gerçek gelen kutusuyla test / test in n8n with a real inbox | ⏳ |
+| 05 · Fiyat Takip Botu: JSON, README TR/EN, preview, kapak, örnek tablo / cover, sample sheet | ✅ |
+| 05 · n8n'de test / test in n8n | ⏳ |
 | `LICENSE` dosyası / file (MIT) | ✅ |
 | GitHub'a yayın / publish to GitHub | ✅ |
 
@@ -35,15 +37,15 @@ I order them by what people ask for most. I moved 02 (video) up because I got a 
 | 02 | Otomatik Kısa Video Fabrikası / Auto Short Video Factory | Fikirden onaylı Shorts + Reels yayınına / From idea to approved Shorts + Reels | Schedule, Sheets, LLM Chain, Pexels, Creatomate, Telegram (send & wait), YouTube, Graph API |
 | 03 | LinkedIn Paylaşım Planlayıcı / LinkedIn Post Scheduler | Planlı gönderi → Telegram onayı → LinkedIn / Scheduled post → Telegram approval → LinkedIn | Schedule, Sheets, Code (Luxon), Telegram (send & wait), LinkedIn, error output |
 | 04 | Sabah E-posta Özeti / Morning Email Digest | Son 24 saatin e-postaları → cevap bekleyenler / bilgi için / diğer → Telegram / Last 24 h of email → needs a reply / FYI / other → Telegram | Schedule, Gmail, Basic LLM Chain, Code, Telegram |
-| 05 | Rakip Fiyat Takip Botu / Competitor Price Tracker | Ürün sayfalarını her gün tarar, fiyat düşünce haber verir / Checks product pages daily, alerts on price drops | Schedule, HTTP Request, HTML, Sheets, IF, Telegram |
+| 05 | Fiyat Takip Botu / Price Tracker | Ürün sayfalarına her gün bakar, fiyat düşünce ya da hedefe inince haber verir / Checks product pages daily, alerts on price drops and reached targets | Schedule, Sheets, HTTP Request, Code, IF, Telegram |
 | 06 | E-posta Sınıflandırıcı / Email Triage | Gelen kutusunu etiketler, yanıt taslağı hazırlar / Labels the inbox, drafts replies | Gmail Trigger, Text Classifier, Gmail (draft) |
 | 07 | Form → CRM Lead Akışı / Form-to-CRM Leads | Formdan gelen adayı zenginleştirir, CRM'e yazar, ekibe bildirir / Enriches form leads, writes to CRM, pings the team | Webhook, HTTP Request, HubSpot/Sheets, Slack |
 | 08 | Haftalık Rapor Botu / Weekly Report Bot | Tablodaki verileri yapay zekâyla özetleyip pazartesi sabahı e-postalar / AI-summarizes sheet data and emails it Monday morning | Schedule, Sheets, Basic LLM Chain, Gmail |
 | 09 | Belgelerinle Konuşan Telegram Asistanı / Telegram Doc Assistant | Drive'daki dokümanlara soru-cevap (RAG) / Q&A over your Drive docs (RAG) | Telegram Trigger, AI Agent, Vector Store, Drive |
 | 10 | e-Fatura XML Okuyucu / e-Invoice XML Reader | 01'in yapay zekâsız kardeşi: UBL XML'i doğrudan okur / AI-free sibling of 01: reads UBL XML directly | Gmail, Extract from File (XML), Sheets |
 
-Hedefim haftada bir akış: salı yayın, perşembe kısa video, ay sonunda da o ayın akışlarını toplayan bir özet.
-My goal is one workflow a week: publish on Tuesday, a short video on Thursday, and a roundup of the month's workflows at the end of each month.
+Hedefim haftada iki gönderi, pazartesi ve çarşamba. Ay sonunda da o ayın akışlarını toplayan bir özet paylaşmak istiyorum.
+My goal is two posts a week, on Monday and Wednesday, plus a roundup of the month's workflows at the end of each month.
 
 ## Faz 2 · Kalite / Quality
 

@@ -1,8 +1,8 @@
 # n8n Workflows Collection
 
-**🇹🇷** Merhaba, ben Berkay. Her gün tekrar ettiğimiz pek çok işi n8n ile otomatiğe bağlamak mümkün: faturaları tabloya işlemek, video hazırlayıp paylaşmak, gönderileri zamanında yayınlamak, sabah gelen kutusunu özetlemek gibi. Bu repoda kendi kurduğum akışları sizinle paylaşıyorum. Her birini Türkçe ve İngilizce olarak, n8n'i hiç açmamış birine anlatır gibi adım adım anlatmaya çalıştım.
+**🇹🇷** Merhaba, ben Berkay. Her gün tekrar ettiğimiz pek çok işi n8n ile otomatiğe bağlamak mümkün: faturaları tabloya işlemek, video hazırlayıp paylaşmak, gönderileri zamanında yayınlamak, sabah gelen kutusunu özetlemek, fiyatları takip etmek gibi. Bu repoda kendi kurduğum akışları sizinle paylaşıyorum. Her birini Türkçe ve İngilizce olarak, n8n'i hiç açmamış birine anlatır gibi adım adım anlatmaya çalıştım.
 
-**🇬🇧** Hi, I'm Berkay. A lot of the work we repeat every day can be automated with n8n: logging invoices, making and posting videos, publishing posts on time, summarizing the inbox every morning. In this repo I share the workflows I build. I've tried to explain each one step by step, in Turkish and English, as if you'd never opened n8n before.
+**🇬🇧** Hi, I'm Berkay. A lot of the work we repeat every day can be automated with n8n: logging invoices, making and posting videos, publishing posts on time, summarizing the inbox every morning, keeping an eye on prices. In this repo I share the workflows I build. I've tried to explain each one step by step, in Turkish and English, as if you'd never opened n8n before.
 
 ![01 · Akıllı Fatura Ayrıştırıcı / Smart Invoice Parser](01-akilli-fatura-ayristirici/preview.png)
 
@@ -26,7 +26,8 @@ n8n'e yeniyseniz şu sırayla ilerlemenizi öneririm. / If you're new to n8n, I'
 | 02 | Otomatik Kısa Video Fabrikası / Auto Short Video Factory | Tabloya yazdığınız bir fikirden 15 saniyelik dikey video hazırlıyor, siz onaylayınca YouTube Shorts ve Instagram Reels'e yüklüyor / Turns an idea from your sheet into a 15 s vertical video and posts it to YouTube Shorts and Instagram Reels once you approve | Sheets, OpenAI, Pexels, Creatomate, Telegram, YouTube, Instagram | [TR](02-otomatik-video-fabrikasi/README.md) · [EN](02-otomatik-video-fabrikasi/README.en.md) |
 | 03 | LinkedIn Paylaşım Planlayıcı / LinkedIn Post Scheduler | Tabloya planladığınız gönderileri zamanı gelince Telegram'dan size soruyor, onaylarsanız LinkedIn'de sizin adınıza paylaşıyor. Hazır bir örnek tablo da var. / Asks you in Telegram when a planned post is due and posts it on LinkedIn as you if you approve. Comes with a ready sample sheet. | Sheets, Telegram, LinkedIn | [TR](03-linkedin-paylasim-planlayici/README.md) · [EN](03-linkedin-paylasim-planlayici/README.en.md) |
 | 04 | Sabah E-posta Özeti / Morning Email Digest | Her sabah son 24 saatin e-postalarını yapay zekâyla "cevap bekleyenler", "bilgi için" ve "diğer" diye ayırıp Telegram'dan size özetliyor. Gelen kutunuzda hiçbir şeyi değiştirmiyor. / Every morning it sorts the last 24 hours of email into "needs a reply", "FYI" and "other" with AI and sends you a digest in Telegram. It never changes anything in your inbox. | Gmail, OpenAI, Telegram | [TR](04-sabah-eposta-ozeti/README.md) · [EN](04-sabah-eposta-ozeti/README.en.md) |
-| 05 | Rakip Fiyat Takip Botu / Competitor Price Tracker | *Üzerinde çalışıyorum / Coming soon* | | |
+| 05 | Fiyat Takip Botu / Price Tracker | Tabloya yazdığınız ürün sayfalarına her sabah bakıyor, fiyat düşünce ya da hedefinize inince Telegram'dan haber veriyor. Yapay zekâ ya da ücretli servis kullanmıyor. / Checks the product pages in your sheet every morning and tells you in Telegram when a price drops or reaches your target. No AI, no paid service. | Google Sheets, Telegram | [TR](05-fiyat-takip-botu/README.md) · [EN](05-fiyat-takip-botu/README.en.md) |
+| 06 | E-posta Sınıflandırıcı / Email Triage | *Sırada / Up next* | | |
 
 Sırada neler olduğunu [ROADMAP.md](ROADMAP.md) dosyasında bulabilirsiniz. / You'll find what's coming next in [ROADMAP.md](ROADMAP.md).
 
@@ -71,7 +72,8 @@ n8n-workflows-collection/
 │   └── README.en.md       # setup (EN)
 ├── 02-otomatik-video-fabrikasi/
 ├── 03-linkedin-paylasim-planlayici/
-└── 04-sabah-eposta-ozeti/
+├── 04-sabah-eposta-ozeti/
+└── 05-fiyat-takip-botu/
 ```
 
 ## Önizleme görseli / Preview image

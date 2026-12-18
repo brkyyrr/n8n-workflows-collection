@@ -1,0 +1,2 @@
+product,url,target_price,last_price,lowest_price,currency,checked_at,note
+Örnek Kahve Makinesi,https://raw.githubusercontent.com/brkyyrr/n8n-workflows-collection/main/05-fiyat-takip-botu/ornek-urun.html,1500,1900,1900,TRY,,

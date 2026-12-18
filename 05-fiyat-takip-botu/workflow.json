@@ -1,0 +1,398 @@
+{
+  "name": "05 - Price Tracker (Fiyat Takip Botu)",
+  "nodes": [
+    {
+      "parameters": {
+        "width": 880,
+        "height": 250,
+        "content": "## Fiyat Takip Botu\n\nHer sabah 09:00'da tablonuzdaki ürün sayfalarına bakar, fiyatı okuyup tabloya yazar. Fiyat **düştüyse** ya da **hedefinize indiyse** Telegram'dan haber verir. Değişiklik yoksa sessiz kalır. Yapay zekâ ve ücretli servis kullanmaz.\n\n**Kurulum:** Google Sheets ve Telegram bağlantısı · `YOUR_SHEET_ID` ve `YOUR_TELEGRAM_CHAT_ID` yaz. Ayrıntılar: README.md\n\n---\n\n## Price Tracker\n\nEvery morning at 09:00 it opens the product pages in your sheet, reads the price and writes it back. If a price **dropped** or **reached your target**, it tells you in Telegram. If nothing changed, it stays quiet. No AI, no paid service.\n\n**Setup:** Google Sheets and Telegram credentials · set `YOUR_SHEET_ID` and `YOUR_TELEGRAM_CHAT_ID`. Details: README.en.md"
+      },
+      "id": "e5f0c005-0000-4000-8000-000000000001",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -340
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "e5f0c005-0000-4000-8000-000000000002",
+      "name": "Every Day at 09:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "notes": "Her Sabah 09:00",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Urunler",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "e5f0c005-0000-4000-8000-000000000003",
+      "name": "Get Products",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        220,
+        0
+      ],
+      "notes": "Ürünleri Al",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "url": "={{ String($json.url ?? '').trim() }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 3000
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text",
+              "outputPropertyName": "data"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "id": "e5f0c005-0000-4000-8000-000000000004",
+      "name": "Open Product Page",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "notes": "Ürün Sayfasını Aç",
+      "notesInFlow": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Sayfanın içindeki fiyatı bul ve tablodaki son fiyatla karşılaştır.\n// Find the price inside the page and compare it with the last price in the sheet.\nconst row = $('Get Products').item.json;\nconst page = $input.item.json;\n\n// \"1.299,90 TL\", \"1,299.90\" veya 1299.9 → 1299.9\nconst toNumber = (value) => {\n  if (typeof value === 'number') return value > 0 ? value : null;\n  let s = String(value ?? '').replace(/[^\\d.,]/g, '').replace(/^[.,]+|[.,]+$/g, '');\n  if (!s) return null;\n  const dot = s.lastIndexOf('.'), comma = s.lastIndexOf(',');\n  if (dot >= 0 && comma >= 0) {\n    s = dot > comma ? s.replace(/,/g, '') : s.replace(/\\./g, '').replace(',', '.');\n  } else if (/^[1-9]\\d{0,2}([.,]\\d{3})+$/.test(s)) {\n    s = s.replace(/[.,]/g, ''); // 1.299 = bin iki yüz doksan dokuz / one thousand two hundred ninety-nine\n  } else {\n    s = s.replace(',', '.');\n  }\n  const n = Number(s);\n  return Number.isFinite(n) && n > 0 ? n : null;\n};\n\nconst list = (x) => (Array.isArray(x) ? x : x ? [x] : []);\nconst isType = (o, names) => list(o['@type']).some((t) => names.includes(String(t).split('/').pop()));\n\nconst fromOffer = (offer) => {\n  for (const o of list(offer)) {\n    if (!o || typeof o !== 'object') continue;\n    const spec = list(o.priceSpecification)[0] ?? {};\n    const price = toNumber(o.price) ?? toNumber(o.lowPrice) ?? toNumber(spec.price) ?? fromOffer(o.offers)?.price;\n    if (price) return { price, currency: o.priceCurrency ?? spec.priceCurrency ?? '' };\n  }\n  return null;\n};\n\n// Mağazaların Google için sayfaya koyduğu ürün bilgisinde (JSON-LD) fiyatı ara.\n// Look in the product data (JSON-LD) shops put in the page for Google.\nconst fromProduct = (node) => {\n  if (!node || typeof node !== 'object') return null;\n  if (Array.isArray(node)) {\n    for (const n of node) { const r = fromProduct(n); if (r) return r; }\n    return null;\n  }\n  if (isType(node, ['Product', 'ProductGroup', 'IndividualProduct'])) {\n    const r = fromOffer(node.offers) ?? fromProduct(node.hasVariant);\n    if (r) return r;\n  }\n  return fromProduct(node['@graph']) ?? fromProduct(node.mainEntity);\n};\n\nconst attr = (tag, name) => (tag.match(new RegExp('\\\\s' + name + '\\\\s*=\\\\s*[\"\\']([^\"\\']*)[\"\\']', 'i')) ?? [])[1];\nconst findPrice = (html) => {\n  for (const m of html.matchAll(/<script[^>]*application\\/ld\\+json[^>]*>([\\s\\S]*?)<\\/script>/gi)) {\n    try {\n      const r = fromProduct(JSON.parse(m[1].replace(/[\\u0000-\\u001f]+/g, ' ').trim()));\n      if (r) return r;\n    } catch (e) { /* bozuk blok, sıradakine geç / broken block, try the next one */ }\n  }\n  // Bulamazsa meta etiketlerine bak. / If not found, look at the meta tags.\n  const tags = html.match(/<[a-z]+\\s[^>]*(?:price:amount|itemprop\\s*=\\s*[\"']price[\"'])[^>]*>/gi) ?? [];\n  for (const tag of tags) {\n    const price = toNumber(attr(tag, 'content'));\n    if (!price) continue;\n    const cur = (html.match(/<[a-z]+\\s[^>]*(?:price:currency|itemprop\\s*=\\s*[\"']priceCurrency[\"'])[^>]*>/i) ?? [])[0];\n    return { price, currency: cur ? attr(cur, 'content') ?? '' : '' };\n  }\n  return null;\n};\n\nconst last = toNumber(row.last_price);\nconst lowest = toNumber(row.lowest_price);\nconst target = toNumber(row.target_price);\nconst oldCurrency = String(row.currency ?? '').trim();\nconst result = {\n  row_number: row.row_number,\n  product: String(row.product ?? '').trim() || row.url,\n  url: String(row.url ?? '').trim(),\n  // Fiyat okunamazsa tablodaki eski değerler korunur.\n  // If the price can't be read, the old values in the sheet are kept.\n  price: last ?? '', last_price: last, lowest_price: lowest ?? '', target_price: target, currency: oldCurrency,\n  checked_at: $now.toFormat('yyyy-MM-dd HH:mm'),\n  dropped: false, hit_target: false, new_lowest: false, new_problem: false, note: 'tamam',\n};\nconst problem = (text) => {\n  result.note = '⚠️ ' + text;\n  // Aynı sorunu her gün değil, yalnızca ilk görüldüğünde bildir.\n  // Report a problem the first time it appears, not every day.\n  result.new_problem = !String(row.note ?? '').startsWith('⚠️');\n  return { json: result };\n};\n\nif (page.error || !page.statusCode) return problem('sayfa açılmadı / page did not open');\nif (page.statusCode >= 400) return problem('sayfa açılmadı / page did not open (' + page.statusCode + ')');\nconst found = findPrice(String(page.data ?? ''));\nif (!found) return problem('fiyat bulunamadı / price not found');\n\nconst currency = String(found.currency || oldCurrency).trim().toUpperCase();\nif (oldCurrency && currency !== oldCurrency.toUpperCase()) {\n  return problem('para birimi değişti / currency changed: ' + oldCurrency + ' → ' + currency);\n}\n\nresult.price = found.price;\nresult.currency = currency;\nresult.dropped = last !== null && found.price < last;\nresult.hit_target = target !== null && found.price <= target && (last === null || last > target);\nresult.new_lowest = lowest !== null && found.price < lowest;\nresult.lowest_price = lowest === null ? found.price : Math.min(lowest, found.price);\nreturn { json: result };"
+      },
+      "id": "e5f0c005-0000-4000-8000-000000000005",
+      "name": "Find Price",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "notes": "Fiyatı Bul",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Urunler",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $json.row_number }}",
+            "last_price": "={{ $json.price }}",
+            "lowest_price": "={{ $json.lowest_price }}",
+            "currency": "={{ $json.currency }}",
+            "checked_at": "={{ $json.checked_at }}",
+            "note": "={{ $json.note }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "product",
+              "displayName": "product",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "url",
+              "displayName": "url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "target_price",
+              "displayName": "target_price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_price",
+              "displayName": "last_price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lowest_price",
+              "displayName": "lowest_price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "currency",
+              "displayName": "currency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "checked_at",
+              "displayName": "checked_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "note",
+              "displayName": "note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e5f0c005-0000-4000-8000-000000000006",
+      "name": "Save Price",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        880,
+        0
+      ],
+      "notes": "Fiyatı Tabloya Yaz",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Ucuzlayan ve hedefe inen ürünlerden tek bir Telegram mesajı hazırla.\n// Turn the price drops and target hits into one Telegram message.\nconst items = $('Find Price').all().map((i) => i.json);\nconst esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;');\nconst money = (n, cur) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + (cur ? ' ' + esc(cur) : '');\nconst name = (p) => '<a href=\"' + esc(p.url) + '\">' + esc(p.product.slice(0, 120)) + '</a>';\n\nconst good = items.filter((p) => p.dropped || p.hit_target).map((p) => {\n  const lines = [(p.hit_target ? '🎯 ' : '📉 ') + '<b>' + name(p) + '</b>'];\n  if (p.dropped) {\n    const percent = ((p.last_price - p.price) / p.last_price * 100).toLocaleString('tr-TR', { maximumFractionDigits: 1 });\n    lines.push('   ' + money(p.last_price, '') + ' → <b>' + money(p.price, p.currency) + '</b> (-%' + percent + ')');\n  } else {\n    lines.push('   <b>' + money(p.price, p.currency) + '</b>');\n  }\n  if (p.hit_target) lines.push('   Hedef fiyatınıza indi / Reached your target: ' + money(p.target_price, p.currency));\n  if (p.new_lowest) lines.push('   Takip ettiğinizden beri en düşük / Lowest since you started tracking');\n  return lines.join('\\n');\n});\nconst bad = items.filter((p) => p.new_problem).map((p) => '• ' + name(p) + ': ' + esc(p.note.replace('⚠️ ', '')));\n\nconst blocks = [\n  ...(good.length ? ['🏷 <b>Fiyatı düşenler / Price drops (' + good.length + ')</b>', ...good] : []),\n  ...(bad.length ? ['⚠️ <b>Okuyamadıklarım / Could not read (' + bad.length + ')</b>\\n' + bad.slice(0, 10).join('\\n')] : []),\n];\n// Telegram mesajı en fazla 4096 karakter olabilir. / Telegram allows 4096 characters.\nlet text = '', hidden = 0;\nfor (const b of blocks) {\n  if ((text + b).length > 3900) hidden++; else text += (text ? '\\n\\n' : '') + b;\n}\nif (hidden) text += '\\n\\n✂️ Sığmayanlar tabloda / The rest is in your sheet: ' + hidden;\n\nreturn [{ json: { has_news: blocks.length > 0, drops: good.length, problems: bad.length, text } }];"
+      },
+      "id": "e5f0c005-0000-4000-8000-000000000007",
+      "name": "Build Price Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        0
+      ],
+      "notes": "Fiyat Mesajını Hazırla",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "e5f0c005-0000-4000-8000-000000000008",
+              "leftValue": "={{ $json.has_news }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e5f0c005-0000-4000-8000-000000000009",
+      "name": "Any News?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        0
+      ],
+      "notes": "Haber Var mı?",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "id": "e5f0c005-0000-4000-8000-000000000010",
+      "name": "Send Price Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1540,
+        0
+      ],
+      "notes": "Fiyat Haberini Gönder (Telegram)",
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "Every Day at 09:00": {
+      "main": [
+        [
+          {
+            "node": "Get Products",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Products": {
+      "main": [
+        [
+          {
+            "node": "Open Product Page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open Product Page": {
+      "main": [
+        [
+          {
+            "node": "Find Price",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Price": {
+      "main": [
+        [
+          {
+            "node": "Save Price",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Price": {
+      "main": [
+        [
+          {
+            "node": "Build Price Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Price Message": {
+      "main": [
+        [
+          {
+            "node": "Any News?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any News?": {
+      "main": [
+        [
+          {
+            "node": "Send Price Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Istanbul"
+  },
+  "pinData": {},
+  "active": false,
+  "tags": []
+}
